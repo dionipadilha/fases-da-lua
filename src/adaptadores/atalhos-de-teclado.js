@@ -29,6 +29,7 @@ export class AtalhosDeTeclado {
     } else if (tecla === "[") {
       this.saltar(-1);
     } else if (tecla === "r" || tecla === "R") {
+      console.log("[Teclado] R → de volta à lua cheia");
       this.entradaDoCiclo.mover(0.5);
     }
   }
@@ -43,6 +44,7 @@ export class AtalhosDeTeclado {
         : [...this.pontosDeFase].reverse().find((p) => p < atual - 1e-6);
 
     if (alvo !== undefined) {
+      console.log(`[Teclado] salto de fase → posição ${alvo}`);
       this.entradaDoCiclo.mover(alvo);
     }
   }

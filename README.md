@@ -26,6 +26,11 @@ controle; `[` e `]` saltam entre fases; `R` volta à lua cheia; ▶ anima o cicl
 (~12 s por mês sinódico); o hemisfério espelha o lado iluminado (padrão **Sul**,
 como se vê do Brasil).
 
+**Abra o DevTools**: a aplicação narra sua própria composição no console —
+camadas conectadas, tabela das 8 fases, cada transição de fase e cada decisão
+dos adaptadores (pausa por arrasto, adoção de saltos, troca de hemisfério). Se
+os módulos falharem, o diagnóstico aparece na página *e* no console.
+
 ## O que parece × o que é
 
 | Parece | É |

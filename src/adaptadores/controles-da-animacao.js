@@ -20,7 +20,7 @@ export class ControlesDaAnimacao {
     });
 
     this.elementoDoCiclo.addEventListener("input", () => {
-      this.animacao.parar();
+      this.animacao.parar("o usuário assumiu pelo arrasto");
       this.sincronizar();
     });
 

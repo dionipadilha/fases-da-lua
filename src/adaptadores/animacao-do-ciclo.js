@@ -24,6 +24,7 @@ export class AnimacaoDoCiclo {
     }
 
     this.animando = true;
+    console.info(`▶ Animação iniciada — ciclo de ${this.duracaoDoCicloMs / 1000} s`);
     this.posicao = this.entradaDoCiclo.posicao();
     this.ultimaAplicada = null;
     this.ultimoTempo = null;
@@ -44,8 +45,13 @@ export class AnimacaoDoCiclo {
     this.agendar(quadro);
   }
 
-  parar() {
+  parar(motivo = "") {
+    if (!this.animando) {
+      return;
+    }
+
     this.animando = false;
+    console.info(`⏸ Animação pausada${motivo ? ` — ${motivo}` : ""}`);
   }
 
   alternar() {
@@ -61,6 +67,7 @@ export class AnimacaoDoCiclo {
     // nova posição e continua o ciclo a partir dela.
     const externa = this.entradaDoCiclo.posicao();
     if (this.ultimaAplicada !== null && externa !== this.ultimaAplicada) {
+      console.log(`Animação adotou movimento externo (posição ${externa})`);
       this.posicao = externa;
     }
 

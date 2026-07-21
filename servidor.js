@@ -16,7 +16,7 @@ const TIPOS = {
   ".html": "text/html; charset=utf-8",
   ".css": "text/css; charset=utf-8",
   ".js": "text/javascript; charset=utf-8",
-  ".json": "aplicacao/json; charset=utf-8",
+  ".json": "application/json; charset=utf-8",
   ".svg": "image/svg+xml",
   ".png": "image/png",
 };
@@ -38,10 +38,11 @@ createServer(async (requisicao, resposta) => {
   try {
     const conteudo = await readFile(arquivo);
     resposta.writeHead(200, {
-      "Content-Type": TIPOS[extname(arquivo)] ?? "aplicacao/octet-stream",
+      "Content-Type": TIPOS[extname(arquivo)] ?? "application/octet-stream",
     });
     resposta.end(conteudo);
   } catch {
+    console.warn(`404: ${pathname} — arquivo não encontrado`);
     resposta.writeHead(404, { "Content-Type": "text/plain; charset=utf-8" });
     resposta.end("404 — arquivo não encontrado");
   }

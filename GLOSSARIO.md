@@ -57,3 +57,8 @@ documentação; só ficam em inglês as palavras-chave da linguagem
   (apresentação). Motivo permanente: IEEE 754 — `Math.cos(π/2) ≈ 6e-17`.
 - **Um interpretador só**: apenas a `CalculadoraDaLua` lê a posição bruta;
   todas as outras camadas recebem `EstadoDaLua` ou `nomeDaFase`.
+- **Console é infraestrutura**: só a raiz de composição, os adaptadores e o
+  servidor falam com o console — domínio e aplicação, nunca. As mensagens
+  narram **transições** (fase mudou, animação pausada, hemisfério trocado),
+  não fluxo contínuo. O `AnunciadorConsole` entra pela mesma
+  `PortaAnunciadorDeFase` do aria, combinado pelo `AnunciadorComposto`.

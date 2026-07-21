@@ -90,5 +90,17 @@
       e abra http://localhost:8000
     -->
     <script type="module" src="/src/principal.js"></script>
+
+    <!-- Script clássico: roda mesmo quando os módulos ES falham e
+         leva o diagnóstico também ao console. -->
+    <script>
+      setTimeout(function () {
+        if (!window.__luaIniciada) {
+          console.error(
+            '❌ Módulos ES não carregaram — causa provável: file:// — rode "npm start" e abra http://localhost:8000',
+          );
+        }
+      }, 2000);
+    </script>
   </body>
 </html>
