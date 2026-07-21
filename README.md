@@ -59,7 +59,7 @@ não conhece HTML, CSS ou DOM. Um conceito por arquivo, uma pasta por camada,
 testes espelhando `src/`:
 
 ```
-publico/                          apresentação estática (index.html, estilo.css)
+index.html · estilo.css           apresentação estática (na raiz — o Pages serve dela)
 src/
   principal.js                    raiz de composição — só instancia e conecta
   configuracao.js                 painel de ajustes (folha; o domínio nunca lê)

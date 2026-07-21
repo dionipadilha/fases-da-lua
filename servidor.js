@@ -32,7 +32,7 @@ createServer(async (requisicao, resposta) => {
   );
   const arquivo = join(
     RAIZ,
-    relativo === sep ? join("publico", "index.html") : relativo,
+    relativo === sep ? "index.html" : relativo,
   );
 
   try {

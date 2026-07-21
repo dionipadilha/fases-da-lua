@@ -10,8 +10,8 @@
  *      Políticas de correção (tolerâncias numéricas) não são ajuste.
  *
  * Os outros dois painéis do projeto, cada um no seu meio nativo:
- *   - :root do publico/estilo.css — identidade visual estática;
- *   - publico/index.html — estado inicial da UI (radios `checked`).
+ *   - :root do estilo.css — identidade visual estática;
+ *   - index.html — estado inicial da UI (radios `checked`).
  *********************************************************************/
 
 export const CONFIGURACAO = {
