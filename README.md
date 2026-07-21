@@ -10,6 +10,10 @@ JavaScript puro, zero dependências, onde as mesmas forças que atuam em sistema
 grandes — acoplamento, fronteiras, ponto flutuante, concorrência de intenção,
 acessibilidade, modos de falha — aparecem isoladas, visíveis e testadas.
 
+O vocabulário canônico do projeto — termos, invariantes e convenções de
+nomenclatura — vive no [GLOSSARY.md](GLOSSARY.md); os nomes do código derivam
+de lá.
+
 ## Executar
 
 ```bash
