@@ -3,7 +3,11 @@ import assert from "node:assert/strict";
 
 import { MoonCalculator } from "../domain.js";
 import { SliderInputPort } from "../ports.js";
-import { DOMMoonRenderer, DOMSliderAdapter } from "../adapters.js";
+import {
+  DOMMoonRenderer,
+  DOMSliderAdapter,
+  KeyboardShortcutsAdapter,
+} from "../adapters.js";
 
 const fakeEl = () => ({ style: {}, textContent: "", addEventListener() {} });
 const calc = new MoonCalculator();
@@ -47,7 +51,7 @@ test("gibosa: sombra fina ancorada no limbo escuro", () => {
   assert.match(g, /rgba\(0,0,0,\.92\) 98\.5%/);
 });
 
-test("render() aplica sombra e nome da fase nos elementos", () => {
+test("render() aplica sombra, nome da fase e dia do ciclo nos elementos", () => {
   const shadow = fakeEl();
   const label = fakeEl();
   const renderer = new DOMMoonRenderer(shadow, label);
@@ -55,7 +59,7 @@ test("render() aplica sombra e nome da fase nos elementos", () => {
   renderer.render(calc.calculate(0.5), "🌕 Lua Cheia");
 
   assert.equal(shadow.style.background, "transparent");
-  assert.equal(label.textContent, "🌕 Lua Cheia");
+  assert.equal(label.textContent, "🌕 Lua Cheia · dia 14 de 29");
 });
 
 test("SliderInputPort exige implementação de bind(), value() e describe()", () => {
@@ -98,4 +102,58 @@ test("DOMSliderAdapter normaliza 0-100 para 0-1 e propaga eventos", () => {
   handler();
 
   assert.deepEqual(received, [0.8]);
+});
+
+test("DOMSliderAdapter.set() move o controle e dispara o mesmo fluxo", () => {
+  const el = { value: "50", addEventListener() {} };
+  const adapter = new DOMSliderAdapter(el);
+
+  const received = [];
+  adapter.bind((v) => received.push(v));
+
+  adapter.set(0.28);
+
+  assert.equal(el.value, 28);
+  assert.deepEqual(received, [0.28]);
+});
+
+test("KeyboardShortcutsAdapter salta entre fases com [ e ] sem passar dos extremos", () => {
+  const points = [0, 0.28, 0.5, 0.72, 1];
+  const fake = {
+    current: 0.5,
+    value() {
+      return this.current;
+    },
+    set(v) {
+      this.current = v;
+    },
+  };
+  const atalhos = new KeyboardShortcutsAdapter(fake, points, null);
+
+  atalhos.handle("]");
+  assert.equal(fake.current, 0.72);
+
+  atalhos.handle("]");
+  atalhos.handle("]");
+  assert.equal(fake.current, 1, "não passa do último ponto");
+
+  atalhos.handle("[");
+  assert.equal(fake.current, 0.72);
+});
+
+test("KeyboardShortcutsAdapter: R volta à lua cheia", () => {
+  const fake = {
+    current: 0.1,
+    value() {
+      return this.current;
+    },
+    set(v) {
+      this.current = v;
+    },
+  };
+  const atalhos = new KeyboardShortcutsAdapter(fake, [0, 0.5, 1], null);
+
+  atalhos.handle("r");
+
+  assert.equal(fake.current, 0.5);
 });

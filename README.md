@@ -3,8 +3,12 @@
 Simulador interativo de fases da lua em **JavaScript puro, zero dependências**,
 construído como demonstração didática de **arquitetura hexagonal (Ports & Adapters)**.
 
-Mova o slider e a lua muda de fase — sombra desenhada com gradientes CSS e o
-nome da fase anunciado também a leitores de tela (`aria-live` + `aria-valuetext`).
+Mova o slider e a lua muda de fase — sombra desenhada com gradientes CSS, nome
+da fase e dia do ciclo sinódico na tela, tudo anunciado também a leitores de
+tela (`aria-live` + `aria-valuetext`).
+
+**Teclado:** setas ajustam aos poucos · `[` e `]` saltam entre as fases ·
+`R` volta à lua cheia.
 
 ## Como executar
 
@@ -15,7 +19,7 @@ npm start          # servidor estático em node:http (ou: python -m http.server 
 Abra <http://localhost:8000>. ES modules não carregam via `file://`, por isso o servidor.
 
 ```bash
-npm test           # 18 testes com node:test — sem navegador, sem bibliotecas
+npm test           # testes com node:test — sem navegador, sem bibliotecas
 ```
 
 ## Arquitetura
@@ -38,7 +42,7 @@ index.html / style.css            apresentação estática
 | Domínio | `domain.js` | `MoonState` (value object), `MoonCalculator` (posição do ciclo → estado), `PhaseService` (estado → nome da fase) |
 | Portas | `ports.js` | `MoonRendererPort`, `SliderInputPort` — os contratos que a aplicação enxerga |
 | Aplicação | `application.js` | `UpdateMoonUseCase` — orquestra cálculo, nome e renderização |
-| Adapters | `adapters.js` | `DOMMoonRenderer` (fração iluminada → gradiente CSS), `DOMSliderAdapter` (slider 0–100 → ciclo 0–1, `aria-valuetext`) |
+| Adapters | `adapters.js` | `DOMMoonRenderer` (fração iluminada → gradiente CSS), `DOMSliderAdapter` (slider 0–100 → ciclo 0–1, `aria-valuetext`), `KeyboardShortcutsAdapter` (atalhos `[` `]` `R`) |
 | Composição | `main.js` | Instancia e conecta tudo; nenhuma outra camada usa `new` entre camadas |
 
 ### Fluxo de dados

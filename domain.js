@@ -4,10 +4,14 @@
  * O domínio não conhece HTML, CSS ou DOM.
  *********************************************************************/
 
+// Duração média do ciclo lunar (mês sinódico), em dias.
+export const SYNODIC_DAYS = 29.5;
+
 export class MoonState {
-  constructor(illuminatedFraction, waxing) {
+  constructor(illuminatedFraction, waxing, cycleDay) {
     this.illuminatedFraction = illuminatedFraction;
     this.waxing = waxing;
+    this.cycleDay = cycleDay;
   }
 }
 
@@ -16,8 +20,9 @@ export class MoonCalculator {
     // 0 e 1 = lua nova (fração 0); 0.5 = lua cheia (fração 1)
     const illuminatedFraction = 1 - Math.abs(value - 0.5) * 2;
     const waxing = value < 0.5;
+    const cycleDay = Math.floor(value * SYNODIC_DAYS);
 
-    return new MoonState(illuminatedFraction, waxing);
+    return new MoonState(illuminatedFraction, waxing, cycleDay);
   }
 }
 

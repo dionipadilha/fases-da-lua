@@ -28,6 +28,14 @@ test("MoonCalculator: quartos têm fração 0.5 e lado correto", () => {
   assert.equal(minguante.waxing, false);
 });
 
+test("MoonCalculator: dia do ciclo acompanha o mês sinódico", () => {
+  const calc = new MoonCalculator();
+
+  assert.equal(calc.calculate(0).cycleDay, 0);
+  assert.equal(calc.calculate(0.5).cycleDay, 14);
+  assert.equal(calc.calculate(1).cycleDay, 29);
+});
+
 test("MoonCalculator: fração cresce monotonicamente de 0 a 0.5", () => {
   const calc = new MoonCalculator();
 
