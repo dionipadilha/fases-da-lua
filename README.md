@@ -106,8 +106,9 @@ testes/auxiliares/    dublês compartilhados das portas e do DOM
 
 ## A história como currículo
 
-O git deste repositório registra o argumento central: cada commit removeu um
-problema *real* de uma base que "já funcionava" — duplicação semântica no
+O git deste repositório registra o argumento central — e as lições estão
+destiladas, commit a commit, no [APRENDIZADOS.md](APRENDIZADOS.md): cada
+commit removeu um problema *real* de uma base que "já funcionava" — duplicação semântica no
 domínio, fronteira instável por ponto flutuante, convenção de hemisfério
 errada para o público, apresentação vazada no domínio, contrato de porta
 misturando dois papéis, lógica sem teste na raiz de composição. Nenhum desses
