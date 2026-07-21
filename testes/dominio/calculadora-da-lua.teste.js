@@ -23,11 +23,11 @@ test("CalculadoraDaLua: quartos têm fração 0.5 e lado correto", () => {
   // produzem 0.49999999999999994 / 0.5000000000000001.
   const crescente = calculadora.calcular(0.25);
   assert.ok(Math.abs(crescente.fracaoIluminada - 0.5) < 1e-9);
-  assert.equal(crescente.waxing, true);
+  assert.equal(crescente.crescente, true);
 
   const minguante = calculadora.calcular(0.75);
   assert.ok(Math.abs(minguante.fracaoIluminada - 0.5) < 1e-9);
-  assert.equal(minguante.waxing, false);
+  assert.equal(minguante.crescente, false);
 });
 
 test("CalculadoraDaLua: dia do ciclo acompanha o mês sinódico", () => {

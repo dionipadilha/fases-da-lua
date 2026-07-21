@@ -20,9 +20,9 @@ export class CalculadoraDaLua {
   calcular(posicao) {
     // 0 e 1 = lua nova (fração 0); 0.5 = lua cheia (fração 1)
     const fracaoIluminada = fracaoIluminadaEm(posicao);
-    const waxing = posicao < 0.5;
+    const crescente = posicao < 0.5;
     const diaDoCiclo = Math.floor(posicao * DIAS_SINODICOS);
 
-    return new EstadoDaLua(fracaoIluminada, waxing, diaDoCiclo);
+    return new EstadoDaLua(fracaoIluminada, crescente, diaDoCiclo);
   }
 }

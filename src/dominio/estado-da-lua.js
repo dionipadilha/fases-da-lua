@@ -6,9 +6,9 @@
  *********************************************************************/
 
 export class EstadoDaLua {
-  constructor(fracaoIluminada, waxing, diaDoCiclo) {
+  constructor(fracaoIluminada, crescente, diaDoCiclo) {
     this.fracaoIluminada = fracaoIluminada;
-    this.waxing = waxing;
+    this.crescente = crescente;
     this.diaDoCiclo = diaDoCiclo;
   }
 }

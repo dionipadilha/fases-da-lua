@@ -37,7 +37,7 @@ export class ServicoDeFases {
   nomear(lua) {
     const f = lua.fracaoIluminada;
 
-    if (lua.waxing) {
+    if (lua.crescente) {
       for (const phase of this.fasesCrescentes) {
         if (f < phase.limit - EPSILON) {
           return phase.name;

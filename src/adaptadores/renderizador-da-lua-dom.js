@@ -68,7 +68,7 @@ export class RenderizadorDaLuaDOM extends PortaRenderizadorDaLua {
     if (f >= 0.98) return "transparent";
 
     const iluminadaADireita =
-      this.hemisferio === "norte" ? lua.waxing : !lua.waxing;
+      this.hemisferio === "norte" ? lua.crescente : !lua.crescente;
 
     const bordaIluminada = iluminadaADireita ? 100 : 0;
     const bordaEscura = 100 - bordaIluminada;
