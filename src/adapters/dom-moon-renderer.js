@@ -8,11 +8,19 @@ import { MoonRendererPort } from "../ports/moon-renderer-port.js";
 import { SYNODIC_DAYS } from "../domain/moon-calculator.js";
 
 export class DOMMoonRenderer extends MoonRendererPort {
-  constructor(shadowElement, labelElement) {
+  // O hemisfério é decisão de apresentação (o MoonState é o mesmo nos
+  // dois): no norte a crescente ilumina à direita; no sul, espelhada.
+  // Padrão sul — o público desta página.
+  constructor(shadowElement, labelElement, hemisphere = "sul") {
     super();
 
     this.shadow = shadowElement;
     this.label = labelElement;
+    this.hemisphere = hemisphere;
+  }
+
+  setHemisphere(hemisphere) {
+    this.hemisphere = hemisphere;
   }
 
   render(moon, phase) {
@@ -27,7 +35,10 @@ export class DOMMoonRenderer extends MoonRendererPort {
     if (f <= 0.02) return "rgba(0, 0, 0, 0.92)";
     if (f >= 0.98) return "transparent";
 
-    const litEdge = moon.waxing ? 100 : 0;
+    const litOnRight =
+      this.hemisphere === "norte" ? moon.waxing : !moon.waxing;
+
+    const litEdge = litOnRight ? 100 : 0;
     const darkEdge = 100 - litEdge;
 
     if (f <= 0.5) {

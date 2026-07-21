@@ -20,30 +20,47 @@ test("lua cheia fica sem sombra", () => {
   assert.equal(renderer.shadowFor(calc.calculate(0.5)), "transparent");
 });
 
-test("quarto crescente: luz ancorada à direita", () => {
+test("sul (padrão): quarto crescente ilumina à esquerda", () => {
   const renderer = new DOMMoonRenderer(fakeEl(), fakeEl());
   const g = renderer.shadowFor(calc.calculate(0.25));
 
   assert.match(g, /ellipse 50% 250%/);
-  assert.match(g, /at 100% 50%/);
+  assert.match(g, /at 0% 50%/);
   assert.match(g, /transparent 98\.5%/);
 });
 
-test("quarto minguante: luz ancorada à esquerda", () => {
+test("sul (padrão): quarto minguante ilumina à direita", () => {
   const renderer = new DOMMoonRenderer(fakeEl(), fakeEl());
   const g = renderer.shadowFor(calc.calculate(0.75));
 
   assert.match(g, /ellipse 50% 250%/);
-  assert.match(g, /at 0% 50%/);
+  assert.match(g, /at 100% 50%/);
 });
 
-test("gibosa: sombra fina ancorada no limbo escuro", () => {
+test("sul (padrão): gibosa tem sombra fina ancorada no limbo escuro", () => {
   const renderer = new DOMMoonRenderer(fakeEl(), fakeEl());
   const g = renderer.shadowFor(calc.calculate(0.375));
 
   assert.match(g, /ellipse 25% 250%/);
-  assert.match(g, /at 0% 50%/);
+  assert.match(g, /at 100% 50%/);
   assert.match(g, /rgba\(0,0,0,\.92\) 98\.5%/);
+});
+
+test("norte espelha: quarto crescente ilumina à direita", () => {
+  const renderer = new DOMMoonRenderer(fakeEl(), fakeEl(), "norte");
+  const g = renderer.shadowFor(calc.calculate(0.25));
+
+  assert.match(g, /at 100% 50%/);
+});
+
+test("setHemisphere() troca o espelhamento em tempo de execução", () => {
+  const renderer = new DOMMoonRenderer(fakeEl(), fakeEl());
+
+  assert.match(renderer.shadowFor(calc.calculate(0.25)), /at 0% 50%/);
+
+  renderer.setHemisphere("norte");
+
+  assert.match(renderer.shadowFor(calc.calculate(0.25)), /at 100% 50%/);
 });
 
 test("render() aplica sombra, nome da fase e dia do ciclo nos elementos", () => {

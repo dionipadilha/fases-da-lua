@@ -5,7 +5,9 @@ construído como demonstração didática de **arquitetura hexagonal (Ports & Ad
 
 Mova o slider e a lua muda de fase — sombra desenhada com gradientes CSS, nome
 da fase e dia do ciclo sinódico na tela, tudo anunciado também a leitores de
-tela (`aria-live` + `aria-valuetext`).
+tela (`aria-live` + `aria-valuetext`). O hemisfério de observação é
+configurável (padrão **Sul**: a crescente ilumina à esquerda, como se vê do
+Brasil).
 
 **Teclado:** setas ajustam aos poucos · `[` e `]` saltam entre as fases ·
 `R` volta à lua cheia.
@@ -45,7 +47,7 @@ tests/                            domain/ ports/ application/ adapters/ (espelho
 | Domínio | `src/domain/` | `MoonState` (value object), `MoonCalculator` (posição do ciclo → estado), `PhaseService` (estado → nome da fase) |
 | Portas | `src/ports/` | `MoonRendererPort`, `SliderInputPort` — os contratos que a aplicação enxerga |
 | Aplicação | `src/application/` | `UpdateMoonUseCase` — orquestra cálculo, nome e renderização; **zero imports**, tudo por injeção |
-| Adapters | `src/adapters/` | `DOMMoonRenderer` (fração iluminada → gradiente CSS), `DOMSliderAdapter` (slider 0–100 → ciclo 0–1, `aria-valuetext`), `KeyboardShortcutsAdapter` (atalhos `[` `]` `R` — dirige a **porta**, não o adapter concreto) |
+| Adapters | `src/adapters/` | `DOMMoonRenderer` (fração iluminada → gradiente CSS; hemisfério Sul/Norte como config de apresentação), `DOMSliderAdapter` (slider 0–100 → ciclo 0–1, `aria-valuetext`), `KeyboardShortcutsAdapter` (atalhos `[` `]` `R` — dirige a **porta**, não o adapter concreto) |
 | Composição | `src/main.js` | Instancia e conecta tudo; nenhuma outra camada usa `new` entre camadas |
 
 ### Fluxo de dados

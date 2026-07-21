@@ -44,6 +44,15 @@ slider.bind((value) => {
 const atalhos = new KeyboardShortcutsAdapter(slider, FASE_PONTOS, document);
 atalhos.bind();
 
+// Hemisfério é configuração do renderer (apresentação), não do domínio:
+// espelha o lado iluminado e repinta com o valor atual.
+for (const radio of document.querySelectorAll('input[name="hemisferio"]')) {
+  radio.addEventListener("change", () => {
+    renderer.setHemisphere(radio.value);
+    updateMoon.execute(slider.value());
+  });
+}
+
 updateMoon.execute(slider.value());
 
 // O simulador iniciou: o aviso de falha não é mais necessário.
