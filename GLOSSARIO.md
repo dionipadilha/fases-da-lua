@@ -35,7 +35,9 @@ documentação; só ficam em inglês as palavras-chave da linguagem
 |-------|-----------|-----------|
 | **Hemisfério** | `hemisferio` (`"sul"`/`"norte"`) | Ponto de vista do observador; espelha o lado iluminado e os glifos. Padrão `"sul"`. Configuração do renderizador — o domínio não o conhece. |
 | **Glifo** | `GLIFOS_DAS_FASES` | O emoji da fase, escolhido pela apresentação conforme o hemisfério (no Sul: 🌒↔🌘, 🌓↔🌗, 🌔↔🌖). |
-| **Sombra** | `.sombra` / `sombraPara()` | A camada que pinta a fase sobre o disco: gradientes de elipse ancorados no limbo. |
+| **Sombra** | `.sombra` / `#sombra-canvas` | A camada que pinta a fase sobre o disco — em gradiente CSS ou em canvas (terminador exato), conforme o renderizador ativo. |
+| **Núcleo geométrico** | `geometriaDaFase()` / `rotuloDaFase()` | Funções puras que decidem *o que* desenhar (`tipo`, `largura`, `ladoIluminado`; glifo + texto). Uma fonte de verdade, N tradutores: paridade por construção. |
+| **Renderizador alternável** | `RenderizadorAlternavel` | Strategy sobre a porta do renderizador: delega ao ativo, `usar(nome)` troca. Primo do `AnunciadorComposto` (todos) — aqui, um por vez. |
 | **Limbo** | `bordaIluminada` / `bordaEscura` | A borda do disco lunar; a elipse de luz ancora no limbo iluminado (crescentes) e a de sombra no escuro (gibosas). |
 | **Pontos das fases** | `PONTOS_DAS_FASES` | Posições representativas das 8 fases (0, 0.13, …, 1) — os saltos de `[`/`]` e as marcas do `datalist#fases`. Espelhados manualmente entre `principal.js` e o HTML. |
 | **Escala** | `.escala` | A linha 🌑 🌕 🌑 sob o controle: a forma do ciclo em relance. |

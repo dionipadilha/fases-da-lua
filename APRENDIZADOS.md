@@ -122,10 +122,29 @@ próxima feature. O critério que encerrou o desenvolvimento: **domínio fechado
 + arquitetura convergida = terminado**. A partir daí, adições não modelam
 nada novo; remodelam o que existe. Isso tem nome: decoração.
 
-- **Evidência:** este documento é o último artefato; o histórico termina por
-  decisão, não por abandono.
+- **Evidência:** este documento encerrou o desenvolvimento por decisão — e a
+  reabertura posterior (lição 11) seguiu as regras do próprio critério.
 - **Como reconhecer:** a próxima feature do backlog não corresponde a nenhuma
   força nova do domínio.
+
+## 11. Quando o produto é a aula, o backlog é o currículo
+
+O projeto foi reaberto conscientemente para a coexistência gradiente + canvas
+sobre um núcleo geométrico comum — não por força do domínio lunar (que
+continua fechado), mas do outro domínio do projeto, o verdadeiro: **o que ele
+ensina**. A mudança demonstrou núcleo funcional com dois consumidores reais,
+strategy visível ao usuário, declarativo × imperativo lado a lado, paridade
+por construção e aproximação × exatidão no flip do seletor. A regra que a
+tornou legítima: *facilitar ≠ justificar* — a justificativa precisa nomear a
+força real que pede a mudança, e aqui a força era curricular, registrada em
+plano (PLANO.md) antes do primeiro commit.
+
+- **Evidência:** o PLANO.md aprovado antes da execução; as fases nos commits
+  do núcleo geométrico ao seletor de renderizador — com domínio, portas e
+  aplicação intocados, a previsão hexagonal cumprida pela quarta vez.
+- **Como reconhecer:** você quer uma feature "porque agora ficou fácil".
+  Pare e nomeie a força que a pede; se ela não existir em nenhum domínio do
+  projeto (nem no curricular), é decoração.
 
 ---
 

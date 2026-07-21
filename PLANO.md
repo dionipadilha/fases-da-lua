@@ -1,6 +1,6 @@
 # PLAN — Coexistência CSS + Canvas sobre um núcleo geométrico comum
 
-**Status:** aprovado, não iniciado.
+**Status:** executado em 21/07/2026 — 6 commits, suíte verde em todos; ver lição 11 do APRENDIZADOS.
 **Origem:** evolução do plano de migração para canvas — a decisão mudou de
 *substituir* para *coexistir*, porque a comparação lado a lado demonstra mais
 conceitos do que a troca.

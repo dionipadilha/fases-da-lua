@@ -68,6 +68,12 @@
         <label><input type="radio" name="hemisferio" value="norte" /> Norte</label>
       </fieldset>
 
+      <fieldset class="renderizador">
+        <legend>Sombra</legend>
+        <label><input type="radio" name="renderizador" value="gradiente" checked /> Gradiente</label>
+        <label><input type="radio" name="renderizador" value="canvas" /> Canvas</label>
+      </fieldset>
+
       <details class="ajuda">
         <summary>Como usar</summary>
         <p>
@@ -76,7 +82,9 @@
           <kbd>]</kbd> saltam entre as fases e <kbd>R</kbd> volta à lua
           cheia. ▶ Animar percorre o ciclo sozinho — arrastar o controle
           pausa. O hemisfério espelha o lado iluminado — no Sul, a
-          crescente ilumina à esquerda.
+          crescente ilumina à esquerda. A sombra alterna entre o
+          gradiente CSS (aproximação suave) e o canvas (terminador
+          exato).
         </p>
       </details>
 

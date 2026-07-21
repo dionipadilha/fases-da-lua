@@ -18,13 +18,14 @@ de lá.
 
 ```bash
 npm start          # servidor estático em node:http — abra http://localhost:8000
-npm test           # 39 testes com node:test — sem navegador, sem bibliotecas
+npm test           # 49 testes com node:test — sem navegador, sem bibliotecas
 ```
 
 ES modules não carregam via `file://`; por isso o servidor. Na página: arraste o
 controle; `[` e `]` saltam entre fases; `R` volta à lua cheia; ▶ anima o ciclo
 (~12 s por mês sinódico); o hemisfério espelha o lado iluminado (padrão **Sul**,
-como se vê do Brasil).
+como se vê do Brasil); o seletor **Sombra** alterna entre o gradiente CSS
+(aproximação suave) e o canvas (terminador exato).
 
 **Abra o DevTools**: a aplicação narra sua própria composição no console —
 camadas conectadas, tabela das 8 fases, cada transição de fase e cada decisão
@@ -41,6 +42,7 @@ os módulos falharem, o diagnóstico aparece na página *e* no console.
 | Um toggle Sul/Norte | **Correção que depende do observador.** A crescente ilumina lados opostos conforme o hemisfério — requisito invisível até perguntar *quem olha*. A feature ainda expôs um defeito latente de camadas: os emojis (apresentação) moravam no domínio e contradiziam a lua espelhada. |
 | Um botão ▶ | **Dois atores, um estado.** Relógio e usuário dirigem a mesma posição: arrastar pausa, saltos de teclado realocam a animação. O `requestAnimationFrame` é injetado — o tempo roda em Node com um agendador falso. |
 | Um rótulo de texto | **Interface dupla.** A página tem duas UIs: a visual e a anunciada (`aria-live`, `aria-valuetext` com o nome puro, sem glifo verbalizado; `prefers-reduced-motion` oculta a animação). Mantê-las coerentes é o mesmo problema de manter dois clientes de uma API. |
+| Um seletor Gradiente/Canvas | **Declarativo × imperativo sobre um núcleo comum.** A mesma geometria — decidida uma única vez em `geometriaDaFase()` — vira string de `radial-gradient` num renderizador e caminhos de `ctx.ellipse()` no outro. Paridade por construção: os tradutores não têm *como* divergir na decisão. E o flip mostra aproximação × exatidão: o canvas desenha o terminador real (`b = r·(1 − 2·largura)`). |
 | Uma página estática | **Modos de falha.** Módulos falham em silêncio via `file://`: a página nasce com conteúdo estático coerente e um aviso, revelado por CSS após 2 s, transforma falha muda em diagnóstico acionável (`npm start`). |
 
 ## Arquitetura
@@ -58,10 +60,12 @@ src/
   portas/                         contratos (com JSDoc): porta-renderizador-da-lua,
                                   porta-entrada-do-ciclo, porta-anunciador-de-fase
   aplicacao/                      atualizar-lua (zero imports — tudo injetado)
-  adaptadores/                    um por responsabilidade: renderizador, controle
-                                  deslizante, anunciadores (aria, console,
-                                  composto), teclado, animação, controles da
-                                  animação, hemisfério
+  adaptadores/                    um por responsabilidade: núcleo geométrico,
+                                  renderizadores (gradiente, canvas, alternável),
+                                  controle deslizante, anunciadores (aria,
+                                  console, composto), teclado, animação,
+                                  controles da animação, seletores (hemisfério,
+                                  renderizador)
 servidor.js                       servidor de desenvolvimento (fora da arquitetura)
 testes/                           espelho de src/ + auxiliares/ (dublês compartilhados)
 ```
@@ -71,7 +75,7 @@ testes/                           espelho de src/ + auxiliares/ (dublês compart
 | Domínio | `src/dominio/` | `EstadoDaLua` (value object), `CalculadoraDaLua` (posição do ciclo → estado), `ServicoDeFases` (estado → nome puro da fase; o emoji é decisão da apresentação) |
 | Portas | `src/portas/` | `PortaRenderizadorDaLua` e `PortaAnunciadorDeFase` (saída — o que o caso de uso consome), `PortaEntradaDoCiclo` (entrada — o que os dirigentes dirigem); nomeadas pelo papel, não pelo widget |
 | Aplicação | `src/aplicacao/` | `AtualizarLua` — orquestra cálculo, nome, renderização e anúncio; **zero imports**, tudo por injeção |
-| Adaptadores | `src/adaptadores/` | `RenderizadorDaLuaDOM` (fração → gradiente CSS; hemisfério e emoji — espelhado no Sul: 🌒↔🌘 — como apresentação), `ControleDeslizanteDOM`, `AnunciadorAria`/`AnunciadorConsole`/`AnunciadorComposto`, `AtalhosDeTeclado` e `AnimacaoDoCiclo` (dirigem a **porta** `PortaEntradaDoCiclo`, não o adaptador concreto), `ControlesDaAnimacao` e `SeletorDeHemisferio` (UI dos controles secundários) |
+| Adaptadores | `src/adaptadores/` | `geometriaDaFase`/`rotuloDaFase` (núcleo geométrico: a decisão visual, uma vez), `RenderizadorDaLuaDOM` (→ gradiente CSS) e `RenderizadorCanvasDaLua` (→ terminador exato) sob o `RenderizadorAlternavel` (strategy), `ControleDeslizanteDOM`, `AnunciadorAria`/`AnunciadorConsole`/`AnunciadorComposto`, `AtalhosDeTeclado` e `AnimacaoDoCiclo` (dirigem a **porta**, não o adaptador concreto), `ControlesDaAnimacao`, `SeletorDeHemisferio` e `SeletorDeRenderizador` (UI dos controles secundários) |
 | Composição | `src/principal.js` | Instancia e conecta tudo; nenhuma outra camada usa `new` entre camadas |
 
 ### Fluxo de dados
@@ -79,15 +83,16 @@ testes/                           espelho de src/ + auxiliares/ (dublês compart
 1. Evento `input` do slider → `ControleDeslizanteDOM` normaliza `0–100` para `0–1`
 2. `AtualizarLua.executar(posicao)` → `CalculadoraDaLua.calcular()` produz `EstadoDaLua { fracaoIluminada, crescente, diaDoCiclo }`
 3. `ServicoDeFases.nomear(lua)` resolve o nome puro ("Quarto Crescente")
-4. `RenderizadorDaLuaDOM.renderizar()` escolhe o glifo pelo hemisfério, pinta a camada `.sombra` e atualiza `#nome`
+4. O renderizador ativo (gradiente ou canvas) traduz a `geometriaDaFase()` do núcleo, escolhe o glifo pelo hemisfério e atualiza `#nome`
 5. `AnunciadorAria.anunciar()` expõe o nome em `aria-valuetext`
 
 ### A arquitetura faz previsões — e elas são testáveis
 
-O valor do hexagonal não é estético; é **falsificável**. Este projeto fez três
-previsões e as cumpriu: hemisfério, animação e narrativa de console — features
-de naturezas bem diferentes — entraram cada uma como *um adaptador novo +
-conexão*, com diff zero em domínio, portas e aplicação. E a suíte inteira roda **sem navegador e sem
+O valor do hexagonal não é estético; é **falsificável**. Este projeto fez quatro
+previsões e as cumpriu: hemisfério, animação, narrativa de console e a
+coexistência gradiente/canvas — features de naturezas bem diferentes —
+entraram cada uma como *adaptadores novos + conexão*, com diff zero em
+domínio, portas e aplicação. E a suíte inteira roda **sem navegador e sem
 jsdom**: o caso de uso é testado com dublês de três linhas, a geometria CSS com
 elementos falsos, o tempo com um agendador falso. Quando a arquitetura é real,
 os testes ficam baratos; quando é decorativa, o mock vira arqueologia.
@@ -99,9 +104,11 @@ testes/dominio/       matemática do ciclo, dia sinódico, fronteiras das 8 fase
                       varredura de equivalência dos 101 valores do slider
 testes/portas/        contratos exigem implementação (métodos lançam erro)
 testes/aplicacao/     orquestração com dublês (a prova da hexagonalidade)
-testes/adaptadores/   geometria dos gradientes, glifos por hemisfério, atalhos,
-                      animação com relógio falso, controles de UI,
-                      regressão do bug original (~69% iluminado nos extremos)
+testes/adaptadores/   núcleo geométrico como dado (decisão testada uma vez),
+                      tradução para gradiente e para canvas (fumaças), strategy
+                      alternável, glifos por hemisfério, atalhos, animação com
+                      relógio falso, controles de UI, regressão do bug original
+                      (~69% iluminado nos extremos)
 testes/auxiliares/    dublês compartilhados das portas e do DOM
 ```
 

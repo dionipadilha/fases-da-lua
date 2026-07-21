@@ -11,6 +11,8 @@ import { ServicoDeFases } from "./dominio/servico-de-fases.js";
 import { AtualizarLua } from "./aplicacao/atualizar-lua.js";
 import { RenderizadorDaLuaDOM } from "./adaptadores/renderizador-da-lua-dom.js";
 import { RenderizadorCanvasDaLua } from "./adaptadores/renderizador-canvas-da-lua.js";
+import { RenderizadorAlternavel } from "./adaptadores/renderizador-alternavel.js";
+import { SeletorDeRenderizador } from "./adaptadores/seletor-de-renderizador.js";
 import { ControleDeslizanteDOM } from "./adaptadores/controle-deslizante-dom.js";
 import { AnunciadorAria } from "./adaptadores/anunciador-aria.js";
 import { AnunciadorConsole } from "./adaptadores/anunciador-console.js";
@@ -43,14 +45,11 @@ const renderizadorCanvas = new RenderizadorCanvasDaLua(
   elementoDoNome,
 );
 
-// Chave provisória (Fase 4 do PLANO.md): ?renderizador=canvas para A/B.
-const usarCanvas =
-  new URLSearchParams(globalThis.location?.search ?? "").get("renderizador") ===
-  "canvas";
-
-const renderizador = usarCanvas ? renderizadorCanvas : renderizadorGradiente;
-elementoDaSombra.hidden = usarCanvas;
-elementoDoCanvas.hidden = !usarCanvas;
+// Strategy: um renderizador ativo por vez, trocável na página.
+const renderizador = new RenderizadorAlternavel(
+  { gradiente: renderizadorGradiente, canvas: renderizadorCanvas },
+  "gradiente",
+);
 
 const elementoDoControle = document.getElementById("fase");
 
@@ -93,6 +92,20 @@ const seletorDeHemisferio = new SeletorDeHemisferio(
 );
 seletorDeHemisferio.vincular();
 
+// Renderizador é estratégia de apresentação: gradiente (declarativo,
+// aproximação suave) ou canvas (imperativo, terminador exato).
+const seletorDeRenderizador = new SeletorDeRenderizador(
+  document.querySelectorAll('input[name="renderizador"]'),
+  (nome) => {
+    console.info(`Renderizador: ${nome}`);
+    renderizador.usar(nome);
+    elementoDaSombra.hidden = nome !== "gradiente";
+    elementoDoCanvas.hidden = nome !== "canvas";
+    atualizarLua.executar(controle.posicao());
+  },
+);
+seletorDeRenderizador.vincular();
+
 // Animação do ciclo: ~12s por mês sinódico.
 const animacao = new AnimacaoDoCiclo(
   controle,
@@ -107,7 +120,7 @@ const controlesDaAnimacao = new ControlesDaAnimacao(
 );
 controlesDaAnimacao.vincular();
 
-console.info("Composição concluída: domínio puro, 3 portas, 9 adaptadores");
+console.info("Composição concluída: domínio puro, 3 portas, 12 adaptadores");
 console.table(
   PONTOS_DAS_FASES.map((posicao) => {
     const lua = calculadora.calcular(posicao);
