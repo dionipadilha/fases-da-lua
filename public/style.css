@@ -135,6 +135,33 @@ input[type="range"]:focus-visible {
   outline-offset: 6px;
 }
 
+.animar {
+  margin-top: 16px;
+  padding: 6px 14px;
+  font-size: 14px;
+  color: var(--texto);
+  background: transparent;
+  border: 1px solid var(--texto-discreto);
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.animar:hover {
+  border-color: var(--lua-clara);
+}
+
+.animar:focus-visible {
+  outline: 2px solid var(--lua-clara);
+  outline-offset: 3px;
+}
+
+/* Quem pede menos movimento não deve ver a lua girando sozinha. */
+@media (prefers-reduced-motion: reduce) {
+  .animar {
+    display: none;
+  }
+}
+
 .hemisferio {
   border: 0;
   padding: 0;

@@ -47,7 +47,7 @@ tests/                            domain/ ports/ application/ adapters/ (espelho
 | Domínio | `src/domain/` | `MoonState` (value object), `MoonCalculator` (posição do ciclo → estado), `PhaseService` (estado → nome da fase) |
 | Portas | `src/ports/` | `MoonRendererPort`, `SliderInputPort` — os contratos que a aplicação enxerga |
 | Aplicação | `src/application/` | `UpdateMoonUseCase` — orquestra cálculo, nome e renderização; **zero imports**, tudo por injeção |
-| Adapters | `src/adapters/` | `DOMMoonRenderer` (fração iluminada → gradiente CSS; hemisfério Sul/Norte como config de apresentação), `DOMSliderAdapter` (slider 0–100 → ciclo 0–1, `aria-valuetext`), `KeyboardShortcutsAdapter` (atalhos `[` `]` `R` — dirige a **porta**, não o adapter concreto) |
+| Adapters | `src/adapters/` | `DOMMoonRenderer` (fração iluminada → gradiente CSS; hemisfério Sul/Norte como config de apresentação), `DOMSliderAdapter` (slider 0–100 → ciclo 0–1, `aria-valuetext`), `KeyboardShortcutsAdapter` (atalhos `[` `]` `R`) e `AnimationAdapter` (▶ anima o ciclo via `requestAnimationFrame` injetado) — os dois últimos dirigem a **porta**, não o adapter concreto |
 | Composição | `src/main.js` | Instancia e conecta tudo; nenhuma outra camada usa `new` entre camadas |
 
 ### Fluxo de dados
