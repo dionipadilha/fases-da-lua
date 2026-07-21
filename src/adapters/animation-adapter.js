@@ -2,7 +2,7 @@
  * ADAPTER · AnimationAdapter
  * -------------------------------------------------------------------
  * Adapter de entrada dirigido pelo tempo: a cada frame avança a
- * posição no ciclo e a entrega à SliderInputPort — o mesmo caminho
+ * posição no ciclo e a entrega à CycleInputPort — o mesmo caminho
  * do arrasto manual e dos atalhos, então sombra, nome, dia e
  * acessibilidade permanecem sincronizados de graça.
  *
@@ -11,8 +11,8 @@
  *********************************************************************/
 
 export class AnimationAdapter {
-  constructor(sliderInput, schedule, cycleMs) {
-    this.sliderInput = sliderInput;
+  constructor(cycleInput, schedule, cycleMs) {
+    this.cycleInput = cycleInput;
     this.schedule = schedule;
     this.cycleMs = cycleMs;
     this.playing = false;
@@ -24,7 +24,7 @@ export class AnimationAdapter {
     }
 
     this.playing = true;
-    this.position = this.sliderInput.value();
+    this.position = this.cycleInput.value();
     this.lastSet = null;
     this.lastTime = null;
 
@@ -59,7 +59,7 @@ export class AnimationAdapter {
   step(delta) {
     // Se o controle foi movido por fora (arrasto, atalhos), adota a
     // nova posição e continua o ciclo a partir dela.
-    const external = this.sliderInput.value();
+    const external = this.cycleInput.value();
     if (this.lastSet !== null && external !== this.lastSet) {
       this.position = external;
     }
@@ -69,8 +69,8 @@ export class AnimationAdapter {
     // Só repinta quando a posição visível (centésimos) muda.
     const next = Math.round(this.position * 100) / 100;
     if (next !== this.lastSet) {
-      this.sliderInput.set(this.position);
-      this.lastSet = this.sliderInput.value();
+      this.cycleInput.set(this.position);
+      this.lastSet = this.cycleInput.value();
     }
   }
 }

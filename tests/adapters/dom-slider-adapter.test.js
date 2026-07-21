@@ -35,17 +35,3 @@ test("DOMSliderAdapter.set() move o controle e dispara o mesmo fluxo", () => {
   assert.equal(el.value, 28);
   assert.deepEqual(received, [0.28]);
 });
-
-test("DOMSliderAdapter.describe() expõe o texto em aria-valuetext", () => {
-  const attrs = {};
-  const el = {
-    setAttribute(name, value) {
-      attrs[name] = value;
-    },
-  };
-  const adapter = new DOMSliderAdapter(el);
-
-  adapter.describe("Lua Cheia");
-
-  assert.equal(attrs["aria-valuetext"], "Lua Cheia");
-});

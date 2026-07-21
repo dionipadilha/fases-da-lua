@@ -3,23 +3,9 @@ import assert from "node:assert/strict";
 
 import { MoonCalculator } from "../../src/domain/moon-calculator.js";
 import { PhaseService } from "../../src/domain/phase-service.js";
-import { MoonRendererPort } from "../../src/ports/moon-renderer-port.js";
-import { SliderInputPort } from "../../src/ports/slider-input-port.js";
 import { UpdateMoonUseCase } from "../../src/application/update-moon-use-case.js";
-
-// Renderer falso: prova que o caso de uso roda sem navegador (hexagonal).
-class FakeRenderer extends MoonRendererPort {
-  render(moon, phase) {
-    this.moon = moon;
-    this.phase = phase;
-  }
-}
-
-class FakeSlider extends SliderInputPort {
-  describe(text) {
-    this.description = text;
-  }
-}
+// Fakes das portas: provam que o caso de uso roda sem navegador.
+import { FakeRenderer, FakeAnnouncer } from "../helpers/fakes.js";
 
 test("UpdateMoonUseCase orquestra cálculo, nome e renderização", () => {
   const renderer = new FakeRenderer();
@@ -49,17 +35,17 @@ test("UpdateMoonUseCase nos extremos entrega lua nova escura", () => {
   assert.equal(renderer.phase, "Lua Nova");
 });
 
-test("UpdateMoonUseCase descreve a fase no controle de entrada", () => {
-  const slider = new FakeSlider();
+test("UpdateMoonUseCase anuncia a fase pela PhaseAnnouncerPort", () => {
+  const announcer = new FakeAnnouncer();
   const useCase = new UpdateMoonUseCase(
     new MoonCalculator(),
     new PhaseService(),
     new FakeRenderer(),
-    slider,
+    announcer,
   );
 
   useCase.execute(0.5);
 
   // Leitores de tela recebem o nome limpo, sem glifo a verbalizar.
-  assert.equal(slider.description, "Lua Cheia");
+  assert.equal(announcer.description, "Lua Cheia");
 });

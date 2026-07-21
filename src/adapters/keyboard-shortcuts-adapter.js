@@ -1,14 +1,14 @@
 /*********************************************************************
  * ADAPTER · KeyboardShortcutsAdapter
  * -------------------------------------------------------------------
- * Adapter de entrada que dirige qualquer SliderInputPort (recebida
+ * Adapter de entrada que dirige qualquer CycleInputPort (recebida
  * por injeção — não importa nenhuma implementação concreta):
  * [ e ] saltam entre fases, R volta à lua cheia.
  *********************************************************************/
 
 export class KeyboardShortcutsAdapter {
-  constructor(sliderInput, snapPoints, target) {
-    this.sliderInput = sliderInput;
+  constructor(cycleInput, snapPoints, target) {
+    this.cycleInput = cycleInput;
     this.snapPoints = snapPoints;
     this.target = target;
   }
@@ -29,13 +29,13 @@ export class KeyboardShortcutsAdapter {
     } else if (key === "[") {
       this.jump(-1);
     } else if (key === "r" || key === "R") {
-      this.sliderInput.set(0.5);
+      this.cycleInput.set(0.5);
     }
   }
 
   jump(direction) {
     // Tolerância evita repetir o ponto atual por ruído de float.
-    const current = this.sliderInput.value();
+    const current = this.cycleInput.value();
 
     const target =
       direction > 0
@@ -43,7 +43,7 @@ export class KeyboardShortcutsAdapter {
         : [...this.snapPoints].reverse().find((p) => p < current - 1e-6);
 
     if (target !== undefined) {
-      this.sliderInput.set(target);
+      this.cycleInput.set(target);
     }
   }
 }

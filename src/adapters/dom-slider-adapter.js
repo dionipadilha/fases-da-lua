@@ -1,12 +1,12 @@
 /*********************************************************************
  * ADAPTER · DOMSliderAdapter
  * -------------------------------------------------------------------
- * Implementação da SliderInputPort para o <input type="range">.
+ * Implementação da CycleInputPort para o <input type="range">.
  *********************************************************************/
 
-import { SliderInputPort } from "../ports/slider-input-port.js";
+import { CycleInputPort } from "../ports/cycle-input-port.js";
 
-export class DOMSliderAdapter extends SliderInputPort {
+export class DOMSliderAdapter extends CycleInputPort {
   constructor(sliderElement) {
     super();
 
@@ -32,10 +32,5 @@ export class DOMSliderAdapter extends SliderInputPort {
     if (this.callback) {
       this.callback(this.value());
     }
-  }
-
-  // Leitores de tela anunciam o nome da fase em vez do número bruto.
-  describe(text) {
-    this.slider.setAttribute("aria-valuetext", text);
   }
 }

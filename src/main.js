@@ -10,6 +10,7 @@ import { PhaseService } from "./domain/phase-service.js";
 import { UpdateMoonUseCase } from "./application/update-moon-use-case.js";
 import { DOMMoonRenderer } from "./adapters/dom-moon-renderer.js";
 import { DOMSliderAdapter } from "./adapters/dom-slider-adapter.js";
+import { AriaAnnouncerAdapter } from "./adapters/aria-announcer-adapter.js";
 import { KeyboardShortcutsAdapter } from "./adapters/keyboard-shortcuts-adapter.js";
 import { AnimationAdapter } from "./adapters/animation-adapter.js";
 
@@ -25,13 +26,17 @@ const renderer = new DOMMoonRenderer(
   document.getElementById("nome"),
 );
 
-const slider = new DOMSliderAdapter(document.getElementById("fase"));
+const sliderElement = document.getElementById("fase");
+
+const slider = new DOMSliderAdapter(sliderElement);
+
+const announcer = new AriaAnnouncerAdapter(sliderElement);
 
 const updateMoon = new UpdateMoonUseCase(
   calculator,
   phaseService,
   renderer,
-  slider,
+  announcer,
 );
 
 /*********************************************************************
