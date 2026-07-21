@@ -56,6 +56,7 @@ testes espelhando `src/`:
 publico/                          apresentação estática (index.html, estilo.css)
 src/
   principal.js                    raiz de composição — só instancia e conecta
+  configuracao.js                 painel de ajustes (folha; o domínio nunca lê)
   dominio/                        núcleo puro: estado-da-lua, calculadora-da-lua,
                                   servico-de-fases
   portas/                         contratos (com JSDoc): porta-renderizador-da-lua,

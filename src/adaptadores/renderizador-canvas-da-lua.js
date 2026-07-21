@@ -9,7 +9,11 @@
  *********************************************************************/
 
 import { PortaRenderizadorDaLua } from "../portas/porta-renderizador-da-lua.js";
-import { geometriaDaFase, rotuloDaFase } from "./geometria-da-fase.js";
+import {
+  geometriaDaFase,
+  rotuloDaFase,
+  COR_DA_SOMBRA,
+} from "./geometria-da-fase.js";
 
 export class RenderizadorCanvasDaLua extends PortaRenderizadorDaLua {
   constructor(elementoCanvas, elementoDoRotulo, hemisferio = "sul") {
@@ -49,7 +53,7 @@ export class RenderizadorCanvasDaLua extends PortaRenderizadorDaLua {
       return;
     }
 
-    ctx.fillStyle = "rgba(0, 0, 0, 0.92)";
+    ctx.fillStyle = COR_DA_SOMBRA;
     ctx.beginPath();
 
     if (geometria.tipo === "escura") {

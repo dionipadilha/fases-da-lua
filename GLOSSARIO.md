@@ -39,7 +39,7 @@ documentação; só ficam em inglês as palavras-chave da linguagem
 | **Núcleo geométrico** | `geometriaDaFase()` / `rotuloDaFase()` | Funções puras que decidem *o que* desenhar (`tipo`, `largura`, `ladoIluminado`; glifo + texto). Uma fonte de verdade, N tradutores: paridade por construção. |
 | **Renderizador alternável** | `RenderizadorAlternavel` | Strategy sobre a porta do renderizador: delega ao ativo, `usar(nome)` troca. Primo do `AnunciadorComposto` (todos) — aqui, um por vez. |
 | **Limbo** | `bordaIluminada` / `bordaEscura` | A borda do disco lunar; a elipse de luz ancora no limbo iluminado (crescentes) e a de sombra no escuro (gibosas). |
-| **Pontos das fases** | `PONTOS_DAS_FASES` | Posições representativas das 8 fases (0, 0.13, …, 1) — os saltos de `[`/`]` e as marcas do `datalist#fases`. Espelhados manualmente entre `principal.js` e o HTML. |
+| **Pontos das fases** | `CONFIGURACAO.fases.pontos` | Posições representativas das 8 fases (0, 0.13, …, 1) — os saltos de `[`/`]` e as marcas do `datalist#fases`, que é **gerado** deles no boot (fim do espelho manual). |
 | **Escala** | `.escala` | A linha 🌑 🌕 🌑 sob o controle: a forma do ciclo em relance. |
 | **Aviso** | `.aviso` | Mensagem de diagnóstico revelada só quando os módulos falham (ex.: `file://`). |
 
@@ -59,6 +59,13 @@ documentação; só ficam em inglês as palavras-chave da linguagem
   (apresentação). Motivo permanente: IEEE 754 — `Math.cos(π/2) ≈ 6e-17`.
 - **Um interpretador só**: apenas a `CalculadoraDaLua` lê a posição bruta;
   todas as outras camadas recebem `EstadoDaLua` ou `nomeDaFase`.
+- **Três painéis de configuração**, cada um no seu meio nativo:
+  `src/configuracao.js` (comportamento — arquivo **folha**, o domínio nunca o
+  lê; física não é ajuste, tolerâncias de correção não são ajuste), o `:root`
+  do `estilo.css` (identidade visual estática) e o HTML (estado inicial da UI
+  — os radios `checked`, lidos pela composição no boot). Espelho residual
+  aceito e documentado: o atraso de 2 s do aviso vive no CSS e no script
+  inline, que não pode importar módulos.
 - **Console é infraestrutura**: só a raiz de composição, os adaptadores e o
   servidor falam com o console — domínio e aplicação, nunca. As mensagens
   narram **transições** (fase mudou, animação pausada, hemisfério trocado),

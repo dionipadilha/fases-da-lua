@@ -9,6 +9,10 @@
  *********************************************************************/
 
 import { DIAS_SINODICOS } from "../dominio/calculadora-da-lua.js";
+import { CONFIGURACAO } from "../configuracao.js";
+
+// Verdade visual compartilhada pelos renderizadores (vinda do painel).
+export const COR_DA_SOMBRA = CONFIGURACAO.sombra.cor;
 
 // Glifo é apresentação: os emojis de fase são desenhados na convenção
 // do norte; no sul, os pares assimétricos espelham (🌒↔🌘, 🌓↔🌗, 🌔↔🌖)
@@ -47,8 +51,8 @@ export const geometriaDaFase = (lua, hemisferio) => {
   // (ex.: fração 0.5000000000000001 num quarto exato).
   const fracao = Math.round(lua.fracaoIluminada * 1e6) / 1e6;
 
-  if (fracao <= 0.02) return { tipo: "escura" };
-  if (fracao >= 0.98) return { tipo: "cheia" };
+  if (fracao <= CONFIGURACAO.sombra.limiarEscura) return { tipo: "escura" };
+  if (fracao >= CONFIGURACAO.sombra.limiarCheia) return { tipo: "cheia" };
 
   // No norte a crescente ilumina à direita; no sul, espelhada.
   const iluminadaADireita =

@@ -24,6 +24,7 @@ const elementoFalso = () => ({
   addEventListener() {},
   setAttribute() {},
   remove() {},
+  appendChild() {},
   getContext: () => contextoFalso,
 });
 
@@ -33,7 +34,14 @@ test("raiz de composição conecta todas as camadas sem erro", async () => {
   globalThis.requestAnimationFrame = () => {};
   globalThis.document = {
     getElementById: (id) => (elementos[id] ??= elementoFalso()),
-    querySelector: () => elementoFalso(),
+    createElement: () => elementoFalso(),
+    // Os radios `checked` são a fonte do estado inicial da UI.
+    querySelector: (seletor) =>
+      seletor.includes("renderizador")
+        ? { value: "canvas" }
+        : seletor.includes("hemisferio")
+          ? { value: "sul" }
+          : elementoFalso(),
     querySelectorAll: () => [],
     addEventListener() {},
   };

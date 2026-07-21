@@ -35,7 +35,7 @@ test("tradução: gibosa vira elipse de sombra ancorada no limbo escuro", () => 
 
   assert.match(g, /ellipse 14\.64% 250%/);
   assert.match(g, /at 100% 50%/);
-  assert.match(g, /rgba\(0,0,0,\.92\) 98\.5%/);
+  assert.match(g, /rgba\(0, 0, 0, 0\.92\) 98\.5%/);
 });
 
 test("renderizar() aplica sombra e rótulo nos elementos", () => {

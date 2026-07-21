@@ -21,11 +21,12 @@ import { AtalhosDeTeclado } from "./adaptadores/atalhos-de-teclado.js";
 import { AnimacaoDoCiclo } from "./adaptadores/animacao-do-ciclo.js";
 import { ControlesDaAnimacao } from "./adaptadores/controles-da-animacao.js";
 import { SeletorDeHemisferio } from "./adaptadores/seletor-de-hemisferio.js";
+import { CONFIGURACAO } from "./configuracao.js";
 
 console.info("🌙 Fases da Lua — iniciando…");
 
-// Pontos representativos das 8 fases (espelhados no datalist #fases).
-const PONTOS_DAS_FASES = [0, 0.13, 0.28, 0.41, 0.5, 0.58, 0.72, 0.87, 1];
+// Pontos representativos das 8 fases — vindos do painel de ajustes.
+const PONTOS_DAS_FASES = CONFIGURACAO.fases.pontos;
 
 const calculadora = new CalculadoraDaLua();
 
@@ -35,23 +36,48 @@ const elementoDaSombra = document.querySelector(".sombra");
 const elementoDoCanvas = document.getElementById("sombra-canvas");
 const elementoDoNome = document.getElementById("nome");
 
+// O datalist do controle nasce dos mesmos pontos — fim do espelho
+// manual com o HTML.
+const datalist = document.getElementById("fases");
+for (const posicao of PONTOS_DAS_FASES) {
+  const opcao = document.createElement("option");
+  opcao.value = Math.round(posicao * 100);
+  const rotuloDaEscala = CONFIGURACAO.fases.rotulosDaEscala[posicao];
+  if (rotuloDaEscala) {
+    opcao.label = rotuloDaEscala;
+  }
+  datalist.appendChild(opcao);
+}
+
+// Estado inicial da UI lido do HTML (radios `checked`) — fonte única:
+// trocar o padrão custa um atributo, não dois arquivos.
+const hemisferioInicial =
+  document.querySelector('input[name="hemisferio"]:checked')?.value ?? "sul";
+const renderizadorInicial =
+  document.querySelector('input[name="renderizador"]:checked')?.value ??
+  "canvas";
+
 const renderizadorGradiente = new RenderizadorDaLuaDOM(
   elementoDaSombra,
   elementoDoNome,
+  hemisferioInicial,
 );
 
 const renderizadorCanvas = new RenderizadorCanvasDaLua(
   elementoDoCanvas,
   elementoDoNome,
+  hemisferioInicial,
 );
 
-// Strategy: um renderizador ativo por vez, trocável na página.
-// Padrão canvas — decisão tomada de olho no A/B da Fase 4: o
-// terminador exato venceu. O gradiente permanece a um clique.
+// Strategy: um renderizador ativo por vez, trocável na página. O
+// padrão vem do radio `checked` no HTML (hoje: canvas — decisão
+// tomada de olho no A/B da Fase 4 do PLANO).
 const renderizador = new RenderizadorAlternavel(
   { gradiente: renderizadorGradiente, canvas: renderizadorCanvas },
-  "canvas",
+  renderizadorInicial,
 );
+elementoDaSombra.hidden = renderizadorInicial !== "gradiente";
+elementoDoCanvas.hidden = renderizadorInicial !== "canvas";
 
 const elementoDoControle = document.getElementById("fase");
 
@@ -108,11 +134,11 @@ const seletorDeRenderizador = new SeletorDeRenderizador(
 );
 seletorDeRenderizador.vincular();
 
-// Animação do ciclo: ~12s por mês sinódico.
+// Animação do ciclo — duração no painel de ajustes.
 const animacao = new AnimacaoDoCiclo(
   controle,
   (cb) => requestAnimationFrame(cb),
-  12000,
+  CONFIGURACAO.animacao.duracaoDoCicloMs,
 );
 
 const controlesDaAnimacao = new ControlesDaAnimacao(

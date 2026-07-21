@@ -7,7 +7,11 @@
  *********************************************************************/
 
 import { PortaRenderizadorDaLua } from "../portas/porta-renderizador-da-lua.js";
-import { geometriaDaFase, rotuloDaFase } from "./geometria-da-fase.js";
+import {
+  geometriaDaFase,
+  rotuloDaFase,
+  COR_DA_SOMBRA,
+} from "./geometria-da-fase.js";
 
 export class RenderizadorDaLuaDOM extends PortaRenderizadorDaLua {
   // Padrão sul — o público desta página.
@@ -32,7 +36,7 @@ export class RenderizadorDaLuaDOM extends PortaRenderizadorDaLua {
   sombraPara(lua) {
     const geometria = geometriaDaFase(lua, this.hemisferio);
 
-    if (geometria.tipo === "escura") return "rgba(0, 0, 0, 0.92)";
+    if (geometria.tipo === "escura") return COR_DA_SOMBRA;
     if (geometria.tipo === "cheia") return "transparent";
 
     const bordaIluminada = geometria.ladoIluminado === "direita" ? 100 : 0;
@@ -45,7 +49,7 @@ export class RenderizadorDaLuaDOM extends PortaRenderizadorDaLua {
             ellipse ${(geometria.largura * 100).toFixed(2)}% 250%
             at ${bordaIluminada}% 50%,
             transparent 98.5%,
-            rgba(0,0,0,.92) 100%
+            ${COR_DA_SOMBRA} 100%
         )
       `;
     }
@@ -55,7 +59,7 @@ export class RenderizadorDaLuaDOM extends PortaRenderizadorDaLua {
       radial-gradient(
           ellipse ${(geometria.largura * 100).toFixed(2)}% 250%
           at ${bordaEscura}% 50%,
-          rgba(0,0,0,.92) 98.5%,
+          ${COR_DA_SOMBRA} 98.5%,
           transparent 100%
       )
     `;
