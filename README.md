@@ -23,6 +23,7 @@ de lá.
 ```bash
 npm start          # servidor estático em node:http — abra http://localhost:8000
 npm test           # 49 testes com node:test — sem navegador, sem bibliotecas
+npm run grafo      # regenera o mapa da aplicação (requer Python + graphifyy)
 ```
 
 ES modules não carregam via `file://`; por isso o servidor. Na página: arraste o
@@ -73,6 +74,7 @@ src/
                                   controles da animação, seletores (hemisfério,
                                   renderizador)
 servidor.js                       servidor de desenvolvimento (fora da arquitetura)
+ferramentas/                      bancada de dev: gerar-grafo-da-aplicacao (npm run grafo)
 testes/                           espelho de src/ + auxiliares/ (dublês compartilhados)
 ```
 
