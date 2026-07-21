@@ -45,7 +45,7 @@ test("DOMSliderAdapter.describe() expõe o texto em aria-valuetext", () => {
   };
   const adapter = new DOMSliderAdapter(el);
 
-  adapter.describe("🌕 Lua Cheia");
+  adapter.describe("Lua Cheia");
 
-  assert.equal(attrs["aria-valuetext"], "🌕 Lua Cheia");
+  assert.equal(attrs["aria-valuetext"], "Lua Cheia");
 });

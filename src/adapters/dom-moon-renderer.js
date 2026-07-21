@@ -7,6 +7,32 @@
 import { MoonRendererPort } from "../ports/moon-renderer-port.js";
 import { SYNODIC_DAYS } from "../domain/moon-calculator.js";
 
+// Glifo é apresentação: os emojis de fase são desenhados na convenção
+// do norte; no sul, os pares assimétricos espelham (🌒↔🌘, 🌓↔🌗, 🌔↔🌖)
+// para o ícone concordar com a lua renderizada.
+const PHASE_GLYPHS = {
+  norte: {
+    "Lua Nova": "🌑",
+    "Lua Crescente": "🌒",
+    "Quarto Crescente": "🌓",
+    "Gibosa Crescente": "🌔",
+    "Lua Cheia": "🌕",
+    "Gibosa Minguante": "🌖",
+    "Quarto Minguante": "🌗",
+    "Lua Minguante": "🌘",
+  },
+  sul: {
+    "Lua Nova": "🌑",
+    "Lua Crescente": "🌘",
+    "Quarto Crescente": "🌗",
+    "Gibosa Crescente": "🌖",
+    "Lua Cheia": "🌕",
+    "Gibosa Minguante": "🌔",
+    "Quarto Minguante": "🌓",
+    "Lua Minguante": "🌒",
+  },
+};
+
 export class DOMMoonRenderer extends MoonRendererPort {
   // O hemisfério é decisão de apresentação (o MoonState é o mesmo nos
   // dois): no norte a crescente ilumina à direita; no sul, espelhada.
@@ -25,7 +51,11 @@ export class DOMMoonRenderer extends MoonRendererPort {
 
   render(moon, phase) {
     this.shadow.style.background = this.shadowFor(moon);
-    this.label.textContent = `${phase} · dia ${moon.cycleDay} de ${Math.floor(SYNODIC_DAYS)}`;
+
+    const glyphs = PHASE_GLYPHS[this.hemisphere] ?? PHASE_GLYPHS.sul;
+    const glyph = glyphs[phase];
+
+    this.label.textContent = `${glyph ? `${glyph} ` : ""}${phase} · dia ${moon.cycleDay} de ${Math.floor(SYNODIC_DAYS)}`;
   }
 
   // Tradução da fração iluminada (domínio) para gradiente CSS (apresentação).

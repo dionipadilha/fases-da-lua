@@ -32,7 +32,7 @@ test("UpdateMoonUseCase orquestra cálculo, nome e renderização", () => {
   useCase.execute(0.5);
 
   assert.equal(renderer.moon.illuminatedFraction, 1);
-  assert.equal(renderer.phase, "🌕 Lua Cheia");
+  assert.equal(renderer.phase, "Lua Cheia");
 });
 
 test("UpdateMoonUseCase nos extremos entrega lua nova escura", () => {
@@ -46,7 +46,7 @@ test("UpdateMoonUseCase nos extremos entrega lua nova escura", () => {
   useCase.execute(0);
 
   assert.equal(renderer.moon.illuminatedFraction, 0);
-  assert.equal(renderer.phase, "🌑 Lua Nova");
+  assert.equal(renderer.phase, "Lua Nova");
 });
 
 test("UpdateMoonUseCase descreve a fase no controle de entrada", () => {
@@ -60,5 +60,6 @@ test("UpdateMoonUseCase descreve a fase no controle de entrada", () => {
 
   useCase.execute(0.5);
 
-  assert.equal(slider.description, "🌕 Lua Cheia");
+  // Leitores de tela recebem o nome limpo, sem glifo a verbalizar.
+  assert.equal(slider.description, "Lua Cheia");
 });

@@ -63,13 +63,31 @@ test("setHemisphere() troca o espelhamento em tempo de execução", () => {
   assert.match(renderer.shadowFor(calc.calculate(0.25)), /at 100% 50%/);
 });
 
-test("render() aplica sombra, nome da fase e dia do ciclo nos elementos", () => {
+test("render() aplica sombra, glifo, nome da fase e dia do ciclo", () => {
   const shadow = fakeEl();
   const label = fakeEl();
   const renderer = new DOMMoonRenderer(shadow, label);
 
-  renderer.render(calc.calculate(0.5), "🌕 Lua Cheia");
+  renderer.render(calc.calculate(0.5), "Lua Cheia");
 
   assert.equal(shadow.style.background, "transparent");
   assert.equal(label.textContent, "🌕 Lua Cheia · dia 14 de 29");
+});
+
+test("glifo é apresentação: no sul o quarto crescente vira 🌗", () => {
+  const label = fakeEl();
+  const renderer = new DOMMoonRenderer(fakeEl(), label);
+
+  renderer.render(calc.calculate(0.25), "Quarto Crescente");
+
+  assert.match(label.textContent, /^🌗 Quarto Crescente/);
+});
+
+test("glifo é apresentação: no norte o quarto crescente mantém 🌓", () => {
+  const label = fakeEl();
+  const renderer = new DOMMoonRenderer(fakeEl(), label, "norte");
+
+  renderer.render(calc.calculate(0.25), "Quarto Crescente");
+
+  assert.match(label.textContent, /^🌓 Quarto Crescente/);
 });

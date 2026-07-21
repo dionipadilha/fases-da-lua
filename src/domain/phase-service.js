@@ -3,6 +3,8 @@
  * -------------------------------------------------------------------
  * Nomeia a fase a partir do estado da lua (não do valor bruto do
  * controle — essa interpretação pertence ao MoonCalculator).
+ * Devolve o conceito puro, sem glifos: como a fase aparece (emoji,
+ * espelhamento por hemisfério) é decisão da apresentação.
  *********************************************************************/
 
 // Tolerância para ruído de ponto flutuante nas fronteiras de fase
@@ -13,18 +15,18 @@ export class PhaseService {
   constructor() {
     // Limites em fração iluminada; o lado do ciclo vem de moon.waxing.
     this.waxingPhases = [
-      { limit: 0.1, name: "🌑 Lua Nova" },
-      { limit: 0.44, name: "🌒 Lua Crescente" },
-      { limit: 0.7, name: "🌓 Quarto Crescente" },
-      { limit: 0.96, name: "🌔 Gibosa Crescente" },
+      { limit: 0.1, name: "Lua Nova" },
+      { limit: 0.44, name: "Lua Crescente" },
+      { limit: 0.7, name: "Quarto Crescente" },
+      { limit: 0.96, name: "Gibosa Crescente" },
     ];
 
     // No lado minguante a fração decresce, então a comparação inverte.
     this.waningPhases = [
-      { limit: 0.96, name: "🌕 Lua Cheia" },
-      { limit: 0.7, name: "🌖 Gibosa Minguante" },
-      { limit: 0.4, name: "🌗 Quarto Minguante" },
-      { limit: 0.1, name: "🌘 Lua Minguante" },
+      { limit: 0.96, name: "Lua Cheia" },
+      { limit: 0.7, name: "Gibosa Minguante" },
+      { limit: 0.4, name: "Quarto Minguante" },
+      { limit: 0.1, name: "Lua Minguante" },
     ];
   }
 
@@ -38,7 +40,7 @@ export class PhaseService {
         }
       }
 
-      return "🌕 Lua Cheia";
+      return "Lua Cheia";
     }
 
     for (const phase of this.waningPhases) {
@@ -47,6 +49,6 @@ export class PhaseService {
       }
     }
 
-    return "🌑 Lua Nova";
+    return "Lua Nova";
   }
 }
