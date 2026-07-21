@@ -146,19 +146,112 @@ plano (PLANO.md) antes do primeiro commit.
   Pare e nomeie a força que a pede; se ela não existir em nenhum domínio do
   projeto (nem no curricular), é decoração.
 
+## 12. A opção e o exercício têm preços diferentes
+
+A porta é um contrato de opção: o *prêmio* (a abstração) é barato e já está
+pago; o *preço de exercício* (cada implementação nova) vence na construção e
+segue vencendo em testes e paridade para sempre. "Coexistir sem custo
+adicional" confunde os dois. Corolários da escada CSS → SVG → canvas →
+three.js, pensada até o fim antes de qualquer decisão: generalidade do
+substrato não vira generalidade de simulações (o gargalo é o domínio, não o
+pixel), e generalidade não usada é passivo, não ativo.
+
+- **Evidência:** três recusas antes do sim; o sim só veio quando uma força
+  real pagou o exercício — `96428e5` (o plano) e as fases `11b9d6e`…`1f2ad19`.
+- **Como reconhecer:** "agora ficou fácil adicionar X" — fácil de *integrar*;
+  pergunte quem paga a *propriedade* de X para sempre.
+
+## 13. Decisões estéticas se tomam com os olhos — a arquitetura define o preço
+
+Os testes garantem que a geometria está *correta*; "parece real" não é
+propriedade que asserção capture. O A/B de renderizadores existiu para
+viabilizar o julgamento humano — o dono olhou, o canvas venceu — e a
+arquitetura cobrou de uma decisão estética o preço que ela merece: **uma
+palavra** na composição.
+
+- **Evidência:** `f9aa0ba` — o commit narra a decisão empírica.
+- **Como reconhecer:** uma qualidade que você não consegue assertar (beleza,
+  realismo, conforto) está sendo decidida sem instrumento de comparação — 
+  construa o A/B antes de opinar.
+
+## 14. Centralize paridade, não tudo — e configuração tem três meios nativos
+
+O instinto "vamos agrupar os ajustes" tem uma versão boa e um anti-padrão. O
+anti-padrão é o `config.js` deus-de-tudo que todas as camadas importam. A
+versão boa tem curadoria e fronteiras: um painel **folha** (não importa nada),
+que o **domínio nunca lê** (física não é ajuste; tolerâncias de correção não
+são ajuste), contendo só o que se pode mexer sem entender as entranhas. E
+"um local só" são, na verdade, três — cada natureza de ajuste no seu meio
+nativo: comportamento no JS, identidade visual no `:root` do CSS, estado
+inicial da UI no HTML (`checked`, lido pela composição).
+
+- **Evidência:** `9c5bf41` — o painel, a morte de dois espelhos manuais
+  (datalist gerado; estado inicial lido dos radios) e a cor da sombra que
+  existia em 4 lugares e 2 formatos.
+- **Como reconhecer:** o mesmo valor em N lugares que precisam concordar
+  (centralize); ou uma constante usada uma vez sendo arrastada para longe do
+  uso (não centralize — localidade vence).
+
+## 15. Fronteiras cedo, elaborações sob demanda
+
+O YAGNI se aplica a **elaborações**, não a **fronteiras**. O esqueleto
+hexagonal existia no commit inicial — cinco arquivos, não vinte — e foi por
+isso que cada mudança grande custou quase nada: física trocada em uma linha,
+pt-BR sem tocar o desenho, quatro features em um adaptador cada. Fronteiras
+custam pouco quando traçadas cedo e caríssimo quando traçadas tarde, porque
+tarde significa redesenhar através do acoplamento acumulado. A "simplicidade"
+da versão sem estrutura é um empréstimo com juros — simplicidade enganosa.
+
+- **Evidência:** `9408396` (o esqueleto no estado inicial) e as quatro
+  previsões cumpridas que dependeram dele.
+- **Como reconhecer:** "vamos começar simples e estruturar depois" — pergunte
+  se o que está sendo adiado é elaboração (adie) ou fronteira (não adie).
+
 ---
 
 ## Sobre o processo — a lição que quase escapa
 
 A qualidade veio da **sequência de perguntas**, não das respostas: "devemos?"
 antes de fazer; "explique" antes de "execute"; "pense comigo" para as teses;
-e o desafio crítico no final ("concorda que não é um slider e uma bola?") que
-corrigiu o próprio argumento do projeto. Regras do ciclo:
+e o desafio crítico ("concorda que não é um slider e uma bola?") que corrigiu
+o próprio argumento do projeto. Regras do ciclo:
 
 1. Toda fase termina com a suíte verde e um commit que narra o *porquê*.
 2. Análise → proposta → aprovação → execução → explicação — nessa ordem.
 3. Críticas ao próprio trabalho são registradas junto com o trabalho
    (trade-offs no glossário, recusas nas conversas, limitações no README).
+
+### A defesa do processo — registrada e testada
+
+Ao final, o autor defendeu o processo em três teses, e cada uma foi testada
+contra a evidência do próprio repositório:
+
+1. **"Estrutura adiada custa mais caro."** Sustentada — virou a lição 15.
+2. **"Tudo que foi cedido, foi por argumentação, não imposição."** Sustentada
+   pelo **critério do fóssil**: na capitulação, a objeção desaparece; na
+   argumentação, a objeção **vira estrutura no resultado**. Confira: a objeção
+   ao arquivo-deus virou as regras do painel; a objeção à coexistência virou o
+   núcleo geométrico; a objeção à reabertura virou a lição 11. Cada "sim"
+   carrega o fóssil de um "não". E é essa adversarialidade a trava de
+   segurança da justificativa curricular — uma trava *procedural*, que vive
+   enquanto o diálogo viver.
+3. **"A simplicidade está na usabilidade."** Sustentada — é o princípio dos
+   módulos profundos (interface simples, funcionalidade densa), e a página é o
+   módulo mais profundo do projeto. Com a reformulação honesta para o segundo
+   público (o leitor do código): o projeto não é mais "pequeno" — é
+   **estratificado**: cabe na cabeça *uma camada por vez, com mapa*. O domínio
+   sozinho é uma aula completa; depois as portas; depois um adaptador.
+
+### O método era o do autodidata
+
+As perguntas deste processo — interrogar o material até ele confessar,
+desconfiar da resposta fácil, exigir o porquê antes do como — são a
+disciplina de quem aprendeu engenharia lendo documentação. O primeiro leitor
+do curso sempre existiu: **o autor**, escrevendo o material que o seu eu do
+passado precisava. E o valor não esperou audiência: pelo princípio de Feynman
+("o que não consigo criar, não entendo"), construir, defender, reabrir e
+fechar por critério consolida o que nenhuma leitura consolida. A publicação
+multiplica o valor; nunca foi a fonte dele.
 
 O método é replicável em qualquer projeto. O artefato é desta lua; o
 processo, não.

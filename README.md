@@ -9,6 +9,10 @@ independentes**. Este repositório é um laboratório de engenharia de software 
 JavaScript puro, zero dependências, onde as mesmas forças que atuam em sistemas
 grandes — acoplamento, fronteiras, ponto flutuante, concorrência de intenção,
 acessibilidade, modos de falha — aparecem isoladas, visíveis e testadas.
+O projeto cresceu por critério, e a promessa precisa hoje é outra:
+**estratificado, não pequeno** — cabe na cabeça *uma camada por vez, com
+mapa*: o domínio sozinho é uma aula completa; depois as portas; depois um
+adaptador.
 
 O vocabulário canônico do projeto — termos, invariantes e convenções de
 nomenclatura — vive no [GLOSSARIO.md](GLOSSARIO.md); os nomes do código derivam
