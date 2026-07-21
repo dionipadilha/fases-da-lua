@@ -41,7 +41,9 @@ test("sul (padrão): gibosa tem sombra fina ancorada no limbo escuro", () => {
   const renderer = new DOMMoonRenderer(fakeEl(), fakeEl());
   const g = renderer.shadowFor(calc.calculate(0.375));
 
-  assert.match(g, /ellipse 25\.00% 250%/);
+  // Sob o cosseno, v=0.375 dá fração ≈0.8536 → sombra de ≈14.64%
+  // (a onda triangular antiga dava 0.75 → 25%).
+  assert.match(g, /ellipse 14\.64% 250%/);
   assert.match(g, /at 100% 50%/);
   assert.match(g, /rgba\(0,0,0,\.92\) 98\.5%/);
 });

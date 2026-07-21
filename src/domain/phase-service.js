@@ -7,26 +7,30 @@
  * espelhamento por hemisfério) é decisão da apresentação.
  *********************************************************************/
 
+import { illuminatedFractionAt } from "./moon-calculator.js";
+
 // Tolerância para ruído de ponto flutuante nas fronteiras de fase
-// (ex.: fração calculada em 0.95 dá 0.10000000000000009, não 0.1).
+// (ex.: Math.cos(π/2) não é zero — é ~6e-17).
 const EPSILON = 1e-9;
 
 export class PhaseService {
   constructor() {
-    // Limites em fração iluminada; o lado do ciclo vem de moon.waxing.
+    // Limites em fração iluminada, derivados das fronteiras históricas
+    // do ciclo (posições 0-1) pela mesma função do calculator — as
+    // fases trocam nos mesmos pontos do controle desde a 1ª versão.
     this.waxingPhases = [
-      { limit: 0.1, name: "Lua Nova" },
-      { limit: 0.44, name: "Lua Crescente" },
-      { limit: 0.7, name: "Quarto Crescente" },
-      { limit: 0.96, name: "Gibosa Crescente" },
+      { limit: illuminatedFractionAt(0.05), name: "Lua Nova" },
+      { limit: illuminatedFractionAt(0.22), name: "Lua Crescente" },
+      { limit: illuminatedFractionAt(0.35), name: "Quarto Crescente" },
+      { limit: illuminatedFractionAt(0.48), name: "Gibosa Crescente" },
     ];
 
     // No lado minguante a fração decresce, então a comparação inverte.
     this.waningPhases = [
-      { limit: 0.96, name: "Lua Cheia" },
-      { limit: 0.7, name: "Gibosa Minguante" },
-      { limit: 0.4, name: "Quarto Minguante" },
-      { limit: 0.1, name: "Lua Minguante" },
+      { limit: illuminatedFractionAt(0.52), name: "Lua Cheia" },
+      { limit: illuminatedFractionAt(0.65), name: "Gibosa Minguante" },
+      { limit: illuminatedFractionAt(0.8), name: "Quarto Minguante" },
+      { limit: illuminatedFractionAt(0.95), name: "Lua Minguante" },
     ];
   }
 

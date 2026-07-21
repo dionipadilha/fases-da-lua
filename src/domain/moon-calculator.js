@@ -10,10 +10,16 @@ import { MoonState } from "./moon-state.js";
 // Duração média do ciclo lunar (mês sinódico), em dias.
 export const SYNODIC_DAYS = 29.5;
 
+// Fração iluminada vista da Terra: o ângulo de fase avança uniforme
+// no tempo (θ = 2πv) e a fração é a projeção do hemisfério iluminado
+// — muda devagar perto da lua nova e cheia, rápido nos quartos.
+export const illuminatedFractionAt = (value) =>
+  (1 - Math.cos(2 * Math.PI * value)) / 2;
+
 export class MoonCalculator {
   calculate(value) {
     // 0 e 1 = lua nova (fração 0); 0.5 = lua cheia (fração 1)
-    const illuminatedFraction = 1 - Math.abs(value - 0.5) * 2;
+    const illuminatedFraction = illuminatedFractionAt(value);
     const waxing = value < 0.5;
     const cycleDay = Math.floor(value * SYNODIC_DAYS);
 

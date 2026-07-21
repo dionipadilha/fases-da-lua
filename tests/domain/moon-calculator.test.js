@@ -19,12 +19,14 @@ test("MoonCalculator: centro é lua cheia (fração 1)", () => {
 test("MoonCalculator: quartos têm fração 0.5 e lado correto", () => {
   const calc = new MoonCalculator();
 
+  // Tolerância: Math.cos(π/2) não é zero (é ~6e-17), então os quartos
+  // produzem 0.49999999999999994 / 0.5000000000000001.
   const crescente = calc.calculate(0.25);
-  assert.equal(crescente.illuminatedFraction, 0.5);
+  assert.ok(Math.abs(crescente.illuminatedFraction - 0.5) < 1e-9);
   assert.equal(crescente.waxing, true);
 
   const minguante = calc.calculate(0.75);
-  assert.equal(minguante.illuminatedFraction, 0.5);
+  assert.ok(Math.abs(minguante.illuminatedFraction - 0.5) < 1e-9);
   assert.equal(minguante.waxing, false);
 });
 
