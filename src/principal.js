@@ -10,6 +10,7 @@ import { CalculadoraDaLua } from "./dominio/calculadora-da-lua.js";
 import { ServicoDeFases } from "./dominio/servico-de-fases.js";
 import { AtualizarLua } from "./aplicacao/atualizar-lua.js";
 import { RenderizadorDaLuaDOM } from "./adaptadores/renderizador-da-lua-dom.js";
+import { RenderizadorCanvasDaLua } from "./adaptadores/renderizador-canvas-da-lua.js";
 import { ControleDeslizanteDOM } from "./adaptadores/controle-deslizante-dom.js";
 import { AnunciadorAria } from "./adaptadores/anunciador-aria.js";
 import { AnunciadorConsole } from "./adaptadores/anunciador-console.js";
@@ -28,10 +29,28 @@ const calculadora = new CalculadoraDaLua();
 
 const servicoDeFases = new ServicoDeFases();
 
-const renderizador = new RenderizadorDaLuaDOM(
-  document.querySelector(".sombra"),
-  document.getElementById("nome"),
+const elementoDaSombra = document.querySelector(".sombra");
+const elementoDoCanvas = document.getElementById("sombra-canvas");
+const elementoDoNome = document.getElementById("nome");
+
+const renderizadorGradiente = new RenderizadorDaLuaDOM(
+  elementoDaSombra,
+  elementoDoNome,
 );
+
+const renderizadorCanvas = new RenderizadorCanvasDaLua(
+  elementoDoCanvas,
+  elementoDoNome,
+);
+
+// Chave provisória (Fase 4 do PLANO.md): ?renderizador=canvas para A/B.
+const usarCanvas =
+  new URLSearchParams(globalThis.location?.search ?? "").get("renderizador") ===
+  "canvas";
+
+const renderizador = usarCanvas ? renderizadorCanvas : renderizadorGradiente;
+elementoDaSombra.hidden = usarCanvas;
+elementoDoCanvas.hidden = !usarCanvas;
 
 const elementoDoControle = document.getElementById("fase");
 
