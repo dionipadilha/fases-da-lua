@@ -1,33 +1,44 @@
 # 🌕 Fases da Lua
 
-Simulador interativo de fases da lua em **JavaScript puro, zero dependências**,
-construído como demonstração didática de **arquitetura hexagonal (Ports & Adapters)**.
+> Pequeno o suficiente para caber inteiro na cabeça; denso o suficiente para que
+> tudo que importa em software esteja dentro dele.
 
-Mova o slider e a lua muda de fase — sombra desenhada com gradientes CSS, nome
-da fase e dia do ciclo sinódico na tela, tudo anunciado também a leitores de
-tela (`aria-live` + `aria-valuetext`). O hemisfério de observação é
-configurável (padrão **Sul**: a crescente ilumina à esquerda, como se vê do
-Brasil).
+Um slider, uma lua, um nome de fase. Parece trivial — e essa impressão é o ponto
+de partida: **complexidade de superfície e profundidade de problema são eixos
+independentes**. Este repositório é um laboratório de engenharia de software em
+JavaScript puro, zero dependências, onde as mesmas forças que atuam em sistemas
+grandes — acoplamento, fronteiras, ponto flutuante, concorrência de intenção,
+acessibilidade, modos de falha — aparecem isoladas, visíveis e testadas.
 
-**Teclado:** setas ajustam aos poucos · `[` e `]` saltam entre as fases ·
-`R` volta à lua cheia.
-
-## Como executar
+## Executar
 
 ```bash
-npm start          # servidor estático em node:http (ou: python -m http.server 8000)
+npm start          # servidor estático em node:http — abra http://localhost:8000
+npm test           # 36 testes com node:test — sem navegador, sem bibliotecas
 ```
 
-Abra <http://localhost:8000>. ES modules não carregam via `file://`, por isso o servidor.
+ES modules não carregam via `file://`; por isso o servidor. Na página: arraste o
+controle; `[` e `]` saltam entre fases; `R` volta à lua cheia; ▶ anima o ciclo
+(~12 s por mês sinódico); o hemisfério espelha o lado iluminado (padrão **Sul**,
+como se vê do Brasil).
 
-```bash
-npm test           # testes com node:test — sem navegador, sem bibliotecas
-```
+## O que parece × o que é
+
+| Parece | É |
+|--------|---|
+| Uma fórmula de uma linha | **Modelagem de domínio.** O valor bruto do controle (0–100) e o estado da lua (`MoonState`: fração, lado, dia) são coisas diferentes — e um único ponto (`MoonCalculator`) interpreta o cru. A versão sem essa separação tinha duas fontes de verdade interpretando o slider, cada uma à sua maneira. |
+| Oito nomes de fase | **Fronteiras sob IEEE 754.** `calculate(0.95)` produz fração `0.10000000000000009`; sem uma tolerância, a fase mudava de nome num ponto alcançável pelo slider. Um teste varre os 101 valores possíveis contra a tabela histórica como oráculo de regressão. |
+| Uma sombra bonita | **Geometria aplicada.** Crescente e gibosa exigem estratégias de gradiente opostas (elipse de luz no limbo iluminado × elipse de sombra no limbo escuro), trocando na metade do ciclo. O bug original — extremos ~69% iluminados — vive como teste de regressão. |
+| Um toggle Sul/Norte | **Correção que depende do observador.** A crescente ilumina lados opostos conforme o hemisfério — requisito invisível até perguntar *quem olha*. A feature ainda expôs um defeito latente de camadas: os emojis (apresentação) moravam no domínio e contradiziam a lua espelhada. |
+| Um botão ▶ | **Dois atores, um estado.** Relógio e usuário dirigem a mesma posição: arrastar pausa, saltos de teclado realocam a animação. O `requestAnimationFrame` é injetado — o tempo roda em Node com um agendador falso. |
+| Um rótulo de texto | **Interface dupla.** A página tem duas UIs: a visual e a anunciada (`aria-live`, `aria-valuetext` com o nome puro, sem glifo verbalizado; `prefers-reduced-motion` oculta a animação). Mantê-las coerentes é o mesmo problema de manter dois clientes de uma API. |
+| Uma página estática | **Modos de falha.** Módulos falham em silêncio via `file://`: a página nasce com conteúdo estático coerente e um aviso, revelado por CSS após 2 s, transforma falha muda em diagnóstico acionável (`npm start`). |
 
 ## Arquitetura
 
-Dependências apontam sempre para dentro; o domínio não conhece HTML, CSS ou DOM.
-Um conceito por arquivo, uma pasta por camada, testes espelhando `src/`:
+Hexagonal (Ports & Adapters). Dependências apontam sempre para dentro; o domínio
+não conhece HTML, CSS ou DOM. Um conceito por arquivo, uma pasta por camada,
+testes espelhando `src/`:
 
 ```
 public/                           apresentação estática (index.html, style.css)
@@ -47,32 +58,50 @@ tests/                            espelho de src/ + helpers/ (fakes compartilhad
 |--------|-------|------------------|
 | Domínio | `src/domain/` | `MoonState` (value object), `MoonCalculator` (posição do ciclo → estado), `PhaseService` (estado → nome puro da fase; o emoji é decisão da apresentação) |
 | Portas | `src/ports/` | `MoonRendererPort` e `PhaseAnnouncerPort` (saída — o que o caso de uso consome), `CycleInputPort` (entrada — o que os drivers dirigem); nomeadas pelo papel, não pelo widget |
-| Aplicação | `src/application/` | `UpdateMoonUseCase` — orquestra cálculo, nome e renderização; **zero imports**, tudo por injeção |
-| Adapters | `src/adapters/` | `DOMMoonRenderer` (fração iluminada → gradiente CSS; hemisfério Sul/Norte e emoji da fase — espelhado no Sul: 🌒↔🌘 — como apresentação), `DOMSliderAdapter` (slider 0–100 → ciclo 0–1), `AriaAnnouncerAdapter` (`aria-valuetext`), `KeyboardShortcutsAdapter` e `AnimationAdapter` (dirigem a **porta** `CycleInputPort`, não o adapter concreto), `AnimationControlsAdapter` e `HemisphereSelectorAdapter` (UI dos controles secundários) |
+| Aplicação | `src/application/` | `UpdateMoonUseCase` — orquestra cálculo, nome, renderização e anúncio; **zero imports**, tudo por injeção |
+| Adapters | `src/adapters/` | `DOMMoonRenderer` (fração → gradiente CSS; hemisfério e emoji — espelhado no Sul: 🌒↔🌘 — como apresentação), `DOMSliderAdapter`, `AriaAnnouncerAdapter`, `KeyboardShortcutsAdapter` e `AnimationAdapter` (dirigem a **porta** `CycleInputPort`, não o adapter concreto), `AnimationControlsAdapter` e `HemisphereSelectorAdapter` (UI dos controles secundários) |
 | Composição | `src/main.js` | Instancia e conecta tudo; nenhuma outra camada usa `new` entre camadas |
 
 ### Fluxo de dados
 
 1. Evento `input` do slider → `DOMSliderAdapter` normaliza `0–100` para `0–1`
-2. `UpdateMoonUseCase.execute(value)` → `MoonCalculator.calculate()` produz `MoonState { illuminatedFraction, waxing }`
-3. `PhaseService.getName(moon)` resolve o nome ("🌓 Quarto Crescente", …)
-4. `DOMMoonRenderer.render()` pinta a camada `.sombra` e atualiza `#nome`
-5. O caso de uso ainda descreve a fase no controle (`aria-valuetext`)
+2. `UpdateMoonUseCase.execute(value)` → `MoonCalculator.calculate()` produz `MoonState { illuminatedFraction, waxing, cycleDay }`
+3. `PhaseService.getName(moon)` resolve o nome puro ("Quarto Crescente")
+4. `DOMMoonRenderer.render()` escolhe o glifo pelo hemisfério, pinta a camada `.sombra` e atualiza `#nome`
+5. `AriaAnnouncerAdapter.describe()` expõe o nome em `aria-valuetext`
 
-### Por que hexagonal?
+### A arquitetura faz previsões — e elas são testáveis
 
-Os testes provam o benefício: o caso de uso completo roda com um
-`FakeRenderer` — **sem navegador, sem jsdom** — e até a geometria CSS é
-testada com elementos falsos de três linhas. Trocar o renderer DOM por canvas
-(ou terminal) não toca domínio nem aplicação.
+O valor do hexagonal não é estético; é **falsificável**. Este projeto fez duas
+previsões e as cumpriu: o hemisfério e a animação — features de naturezas bem
+diferentes — entraram cada uma como *um adapter novo + wiring*, com diff zero em
+domínio, portas e aplicação. E a suíte inteira roda **sem navegador e sem
+jsdom**: o caso de uso é testado com fakes de três linhas, a geometria CSS com
+elementos falsos, o tempo com um agendador falso. Quando a arquitetura é real,
+os testes ficam baratos; quando é decorativa, o mock vira arqueologia.
 
 ## Testes
 
 ```
-tests/domain/         matemática do ciclo, dia sinódico, limites das 8 fases,
+tests/domain/         matemática do ciclo, dia sinódico, fronteiras das 8 fases,
                       varredura de equivalência dos 101 valores do slider
 tests/ports/          contratos exigem implementação (métodos lançam erro)
-tests/application/    orquestração com fakes (prova da hexagonalidade)
-tests/adapters/       geometria CSS, normalização, set(), atalhos de teclado,
+tests/application/    orquestração com fakes (a prova da hexagonalidade)
+tests/adapters/       geometria dos gradientes, glifos por hemisfério, atalhos,
+                      animação com relógio falso, controles de UI,
                       regressão do bug original (~69% iluminado nos extremos)
+tests/helpers/        fakes compartilhados das portas e do DOM
 ```
+
+## A história como currículo
+
+O git deste repositório registra o argumento central: cada commit removeu um
+problema *real* de uma base que "já funcionava" — duplicação semântica no
+domínio, fronteira instável por ponto flutuante, convenção de hemisfério
+errada para o público, apresentação vazada no domínio, contrato de porta
+misturando dois papéis, lógica sem teste no composition root. Nenhum desses
+defeitos era visível na tela. Todos estavam lá.
+
+É isso que este projeto quer demonstrar: a distância entre "funciona na demo" e
+"é correto, testável e evolui sem medo" — a distância que constitui a
+engenharia de software — não depende do tamanho do projeto.
