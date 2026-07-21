@@ -13,6 +13,8 @@ import { DOMSliderAdapter } from "./adapters/dom-slider-adapter.js";
 import { AriaAnnouncerAdapter } from "./adapters/aria-announcer-adapter.js";
 import { KeyboardShortcutsAdapter } from "./adapters/keyboard-shortcuts-adapter.js";
 import { AnimationAdapter } from "./adapters/animation-adapter.js";
+import { AnimationControlsAdapter } from "./adapters/animation-controls-adapter.js";
+import { HemisphereSelectorAdapter } from "./adapters/hemisphere-selector-adapter.js";
 
 // Pontos representativos das 8 fases (espelhados no datalist #fases).
 const FASE_PONTOS = [0, 0.13, 0.28, 0.41, 0.5, 0.58, 0.72, 0.87, 1];
@@ -50,39 +52,29 @@ slider.bind((value) => {
 const atalhos = new KeyboardShortcutsAdapter(slider, FASE_PONTOS, document);
 atalhos.bind();
 
-// Hemisfério é configuração do renderer (apresentação), não do domínio:
-// espelha o lado iluminado e repinta com o valor atual.
-for (const radio of document.querySelectorAll('input[name="hemisferio"]')) {
-  radio.addEventListener("change", () => {
-    renderer.setHemisphere(radio.value);
+// Hemisfério é configuração do renderer (apresentação), não do domínio.
+const hemisphereSelector = new HemisphereSelectorAdapter(
+  document.querySelectorAll('input[name="hemisferio"]'),
+  (hemisphere) => {
+    renderer.setHemisphere(hemisphere);
     updateMoon.execute(slider.value());
-  });
-}
+  },
+);
+hemisphereSelector.bind();
 
-// Animação do ciclo: ~12s por mês sinódico. Arrastar o controle pausa
-// (o usuário assume); os atalhos [ ] R apenas realocam a animação.
+// Animação do ciclo: ~12s por mês sinódico.
 const animation = new AnimationAdapter(
   slider,
   (cb) => requestAnimationFrame(cb),
   12000,
 );
 
-const botaoAnimar = document.getElementById("animar");
-
-const syncBotaoAnimar = () => {
-  botaoAnimar.setAttribute("aria-pressed", String(animation.playing));
-  botaoAnimar.textContent = animation.playing ? "⏸ Pausar" : "▶ Animar ciclo";
-};
-
-botaoAnimar.addEventListener("click", () => {
-  animation.toggle();
-  syncBotaoAnimar();
-});
-
-document.getElementById("fase").addEventListener("input", () => {
-  animation.stop();
-  syncBotaoAnimar();
-});
+const animationControls = new AnimationControlsAdapter(
+  document.getElementById("animar"),
+  sliderElement,
+  animation,
+);
+animationControls.bind();
 
 updateMoon.execute(slider.value());
 
