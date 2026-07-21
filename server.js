@@ -30,7 +30,10 @@ createServer(async (req, res) => {
     /^(\.\.(\/|\\|$))+/,
     "",
   );
-  const file = join(ROOT, relative === sep ? "index.html" : relative);
+  const file = join(
+    ROOT,
+    relative === sep ? join("public", "index.html") : relative,
+  );
 
   try {
     const content = await readFile(file);

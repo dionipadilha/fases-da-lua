@@ -1,30 +1,9 @@
 /*********************************************************************
- * DOMAIN
+ * DOMAIN · PhaseService
  * -------------------------------------------------------------------
- * O domínio não conhece HTML, CSS ou DOM.
+ * Nomeia a fase a partir do estado da lua (não do valor bruto do
+ * controle — essa interpretação pertence ao MoonCalculator).
  *********************************************************************/
-
-// Duração média do ciclo lunar (mês sinódico), em dias.
-export const SYNODIC_DAYS = 29.5;
-
-export class MoonState {
-  constructor(illuminatedFraction, waxing, cycleDay) {
-    this.illuminatedFraction = illuminatedFraction;
-    this.waxing = waxing;
-    this.cycleDay = cycleDay;
-  }
-}
-
-export class MoonCalculator {
-  calculate(value) {
-    // 0 e 1 = lua nova (fração 0); 0.5 = lua cheia (fração 1)
-    const illuminatedFraction = 1 - Math.abs(value - 0.5) * 2;
-    const waxing = value < 0.5;
-    const cycleDay = Math.floor(value * SYNODIC_DAYS);
-
-    return new MoonState(illuminatedFraction, waxing, cycleDay);
-  }
-}
 
 // Tolerância para ruído de ponto flutuante nas fronteiras de fase
 // (ex.: fração calculada em 0.95 dá 0.10000000000000009, não 0.1).

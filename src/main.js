@@ -1,16 +1,16 @@
 /*********************************************************************
  * COMPOSITION ROOT
  * -------------------------------------------------------------------
- * Ponto único onde todas as dependências são conectadas.
+ * Ponto único onde todas as dependências são conectadas — a única
+ * parte do sistema que conhece todas as camadas.
  *********************************************************************/
 
-import { MoonCalculator, PhaseService } from "./domain.js";
-import { UpdateMoonUseCase } from "./application.js";
-import {
-  DOMMoonRenderer,
-  DOMSliderAdapter,
-  KeyboardShortcutsAdapter,
-} from "./adapters.js";
+import { MoonCalculator } from "./domain/moon-calculator.js";
+import { PhaseService } from "./domain/phase-service.js";
+import { UpdateMoonUseCase } from "./application/update-moon-use-case.js";
+import { DOMMoonRenderer } from "./adapters/dom-moon-renderer.js";
+import { DOMSliderAdapter } from "./adapters/dom-slider-adapter.js";
+import { KeyboardShortcutsAdapter } from "./adapters/keyboard-shortcuts-adapter.js";
 
 // Pontos representativos das 8 fases (espelhados no datalist #fases).
 const FASE_PONTOS = [0, 0.13, 0.28, 0.41, 0.5, 0.58, 0.72, 0.87, 1];

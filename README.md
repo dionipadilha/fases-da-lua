@@ -25,25 +25,28 @@ npm test           # testes com node:test — sem navegador, sem bibliotecas
 ## Arquitetura
 
 Dependências apontam sempre para dentro; o domínio não conhece HTML, CSS ou DOM.
+Um conceito por arquivo, uma pasta por camada, testes espelhando `src/`:
 
 ```
-index.html / style.css            apresentação estática
-        │
-     main.js                      composition root — única cola
-        │
-  adapters.js ── implementa ──▶  ports.js  ◀── usa ── application.js
-  (DOM/navegador)                (contratos)               │
-                                                      domain.js
-                                                    (núcleo puro)
+public/                           apresentação estática (index.html, style.css)
+src/
+  main.js                         composition root — única parte que conhece tudo
+  domain/                         núcleo puro: moon-state, moon-calculator, phase-service
+  ports/                          contratos: moon-renderer-port, slider-input-port
+  application/                    update-moon-use-case (zero imports — tudo injetado)
+  adapters/                       dom-moon-renderer, dom-slider-adapter,
+                                  keyboard-shortcuts-adapter
+server.js                         servidor de desenvolvimento (fora da arquitetura)
+tests/                            domain/ ports/ application/ adapters/ (espelho de src/)
 ```
 
-| Camada | Arquivo | Responsabilidade |
-|--------|---------|------------------|
-| Domínio | `domain.js` | `MoonState` (value object), `MoonCalculator` (posição do ciclo → estado), `PhaseService` (estado → nome da fase) |
-| Portas | `ports.js` | `MoonRendererPort`, `SliderInputPort` — os contratos que a aplicação enxerga |
-| Aplicação | `application.js` | `UpdateMoonUseCase` — orquestra cálculo, nome e renderização |
-| Adapters | `adapters.js` | `DOMMoonRenderer` (fração iluminada → gradiente CSS), `DOMSliderAdapter` (slider 0–100 → ciclo 0–1, `aria-valuetext`), `KeyboardShortcutsAdapter` (atalhos `[` `]` `R`) |
-| Composição | `main.js` | Instancia e conecta tudo; nenhuma outra camada usa `new` entre camadas |
+| Camada | Pasta | Responsabilidade |
+|--------|-------|------------------|
+| Domínio | `src/domain/` | `MoonState` (value object), `MoonCalculator` (posição do ciclo → estado), `PhaseService` (estado → nome da fase) |
+| Portas | `src/ports/` | `MoonRendererPort`, `SliderInputPort` — os contratos que a aplicação enxerga |
+| Aplicação | `src/application/` | `UpdateMoonUseCase` — orquestra cálculo, nome e renderização; **zero imports**, tudo por injeção |
+| Adapters | `src/adapters/` | `DOMMoonRenderer` (fração iluminada → gradiente CSS), `DOMSliderAdapter` (slider 0–100 → ciclo 0–1, `aria-valuetext`), `KeyboardShortcutsAdapter` (atalhos `[` `]` `R` — dirige a **porta**, não o adapter concreto) |
+| Composição | `src/main.js` | Instancia e conecta tudo; nenhuma outra camada usa `new` entre camadas |
 
 ### Fluxo de dados
 
@@ -55,18 +58,18 @@ index.html / style.css            apresentação estática
 
 ### Por que hexagonal?
 
-Os testes provam o benefício: `tests/application.test.js` roda o caso de uso
-completo com um `FakeRenderer` — **sem navegador, sem jsdom** — e
-`tests/adapters.test.js` testa até a geometria CSS com elementos falsos de
-três linhas. Trocar o renderer DOM por canvas (ou terminal) não toca domínio
-nem aplicação.
+Os testes provam o benefício: o caso de uso completo roda com um
+`FakeRenderer` — **sem navegador, sem jsdom** — e até a geometria CSS é
+testada com elementos falsos de três linhas. Trocar o renderer DOM por canvas
+(ou terminal) não toca domínio nem aplicação.
 
 ## Testes
 
 ```
-tests/domain.test.js        matemática do ciclo, limites das 8 fases,
-                            varredura de equivalência dos 101 valores do slider
-tests/application.test.js   orquestração com fakes (prova da hexagonalidade)
-tests/adapters.test.js      geometria CSS, normalização, contratos das portas,
-                            regressão do bug original (~69% iluminado nos extremos)
+tests/domain/         matemática do ciclo, dia sinódico, limites das 8 fases,
+                      varredura de equivalência dos 101 valores do slider
+tests/ports/          contratos exigem implementação (métodos lançam erro)
+tests/application/    orquestração com fakes (prova da hexagonalidade)
+tests/adapters/       geometria CSS, normalização, set(), atalhos de teclado,
+                      regressão do bug original (~69% iluminado nos extremos)
 ```

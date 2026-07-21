@@ -1,9 +1,11 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 
-import { MoonCalculator, PhaseService } from "../domain.js";
-import { MoonRendererPort, SliderInputPort } from "../ports.js";
-import { UpdateMoonUseCase } from "../application.js";
+import { MoonCalculator } from "../../src/domain/moon-calculator.js";
+import { PhaseService } from "../../src/domain/phase-service.js";
+import { MoonRendererPort } from "../../src/ports/moon-renderer-port.js";
+import { SliderInputPort } from "../../src/ports/slider-input-port.js";
+import { UpdateMoonUseCase } from "../../src/application/update-moon-use-case.js";
 
 // Renderer falso: prova que o caso de uso roda sem navegador (hexagonal).
 class FakeRenderer extends MoonRendererPort {

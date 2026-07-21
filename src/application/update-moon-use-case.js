@@ -1,7 +1,8 @@
 /*********************************************************************
- * APPLICATION
+ * APPLICATION · UpdateMoonUseCase
  * -------------------------------------------------------------------
- * Caso de uso.
+ * Caso de uso. Não importa nada: recebe domínio e portas por injeção
+ * — o desacoplamento máximo que a camada permite.
  *********************************************************************/
 
 export class UpdateMoonUseCase {
