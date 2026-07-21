@@ -6,7 +6,14 @@
 
 import { MoonCalculator, PhaseService } from "./domain.js";
 import { UpdateMoonUseCase } from "./application.js";
-import { DOMMoonRenderer, DOMSliderAdapter } from "./adapters.js";
+import {
+  DOMMoonRenderer,
+  DOMSliderAdapter,
+  KeyboardShortcutsAdapter,
+} from "./adapters.js";
+
+// Pontos representativos das 8 fases (espelhados no datalist #fases).
+const FASE_PONTOS = [0, 0.13, 0.28, 0.41, 0.5, 0.58, 0.72, 0.87, 1];
 
 const calculator = new MoonCalculator();
 
@@ -34,4 +41,10 @@ slider.bind((value) => {
   updateMoon.execute(value);
 });
 
+const atalhos = new KeyboardShortcutsAdapter(slider, FASE_PONTOS, document);
+atalhos.bind();
+
 updateMoon.execute(slider.value());
+
+// O simulador iniciou: o aviso de falha não é mais necessário.
+document.getElementById("aviso")?.remove();

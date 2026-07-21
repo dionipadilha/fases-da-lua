@@ -21,10 +21,55 @@
         min="0"
         max="100"
         value="50"
+        list="fases"
         aria-label="Fase da lua"
       />
 
-      <div class="info" id="nome" aria-live="polite"></div>
+      <!-- Marcas nas fases: mesmos pontos de FASE_PONTOS em main.js. -->
+      <datalist id="fases">
+        <option value="0" label="🌑"></option>
+        <option value="13"></option>
+        <option value="28"></option>
+        <option value="41"></option>
+        <option value="50" label="🌕"></option>
+        <option value="58"></option>
+        <option value="72"></option>
+        <option value="87"></option>
+        <option value="100" label="🌑"></option>
+      </datalist>
+
+      <div class="escala" aria-hidden="true">
+        <span>🌑</span><span>🌕</span><span>🌑</span>
+      </div>
+
+      <!-- Conteúdo inicial estático: se o JS não carregar, a página
+           ainda mostra a lua cheia coerente com o slider em 50. -->
+      <div class="info" id="nome" aria-live="polite">
+        🌕 Lua Cheia · dia 14 de 29
+      </div>
+
+      <details class="ajuda">
+        <summary>Como usar</summary>
+        <p>
+          Arraste o controle para percorrer o ciclo lunar de ~29,5 dias.
+          Pelo teclado: setas ajustam aos poucos, <kbd>[</kbd> e
+          <kbd>]</kbd> saltam entre as fases e <kbd>R</kbd> volta à lua
+          cheia.
+        </p>
+      </details>
+
+      <!-- Removido pelo main.js ao iniciar; se os módulos falharem
+           (ex.: file://), aparece após 2s com o diagnóstico. -->
+      <p class="aviso" id="aviso">
+        ⚠️ O simulador não iniciou — sirva a pasta por HTTP
+        (<code>npm start</code>) e abra http://localhost:8000
+      </p>
+
+      <noscript>
+        <p class="aviso aviso-visivel">
+          ⚠️ Este simulador precisa de JavaScript para funcionar.
+        </p>
+      </noscript>
     </div>
 
     <!--
