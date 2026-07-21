@@ -5,13 +5,13 @@
  *********************************************************************/
 
 export class MoonRendererPort {
-  render() {
+  render(moon, phase) {
     throw new Error("Método render() não implementado.");
   }
 }
 
 export class SliderInputPort {
-  bind() {
+  bind(callback) {
     throw new Error("Método bind() não implementado.");
   }
 
