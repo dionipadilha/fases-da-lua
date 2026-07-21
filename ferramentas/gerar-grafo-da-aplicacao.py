@@ -32,8 +32,7 @@ def falha_amigavel():
 
 
 try:
-    from graphify.detect import detect
-    from graphify.extract import collect_files, extract
+    from graphify.extract import extract
     from graphify.build import build_from_json
     from graphify.cluster import cluster
     from graphify.analyze import god_nodes
@@ -148,13 +147,13 @@ def metricas_estruturais(G, comunidades):
 
 def principal():
     origem = RAIZ / "src"
-    deteccao = detect(origem)
-    arquivos = []
-    for f in deteccao.get("files", {}).get("code", []):
-        p = Path(f)
-        arquivos.extend(collect_files(p) if p.is_dir() else [p])
+    # rglob direto: a árvore tem forma conhecida (só .js) — dispensa o
+    # detect() do graphify, que gravaria um graphify-out/ DENTRO de src/
+    # (índice de stat), poluindo a árvore de código. Pelo mesmo motivo,
+    # cache_root=None: 22 arquivos extraem num piscar, sem cache.
+    arquivos = sorted(origem.rglob("*.js"))
 
-    extracao = extract(arquivos, cache_root=origem)
+    extracao = extract(arquivos, cache_root=None)
     G = build_from_json(extracao, root=str(origem), directed=False)
     comunidades = cluster(G)
     rotulos = {cid: rotular(membros) for cid, membros in comunidades.items()}
