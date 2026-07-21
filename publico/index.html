@@ -12,7 +12,7 @@
     <div class="container">
       <div class="lua">
         <div class="crateras"></div>
-        <div class="sombra"></div>
+        <div class="sombra" hidden></div>
         <!-- Sombra alternativa em canvas (terminador exato); o
              renderizador inativo fica oculto. -->
         <canvas
@@ -21,7 +21,6 @@
           width="280"
           height="280"
           aria-hidden="true"
-          hidden
         ></canvas>
       </div>
 
@@ -70,8 +69,8 @@
 
       <fieldset class="renderizador">
         <legend>Sombra</legend>
-        <label><input type="radio" name="renderizador" value="gradiente" checked /> Gradiente</label>
-        <label><input type="radio" name="renderizador" value="canvas" /> Canvas</label>
+        <label><input type="radio" name="renderizador" value="gradiente" /> Gradiente</label>
+        <label><input type="radio" name="renderizador" value="canvas" checked /> Canvas</label>
       </fieldset>
 
       <details class="ajuda">

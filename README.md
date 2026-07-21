@@ -24,8 +24,9 @@ npm test           # 49 testes com node:test — sem navegador, sem bibliotecas
 ES modules não carregam via `file://`; por isso o servidor. Na página: arraste o
 controle; `[` e `]` saltam entre fases; `R` volta à lua cheia; ▶ anima o ciclo
 (~12 s por mês sinódico); o hemisfério espelha o lado iluminado (padrão **Sul**,
-como se vê do Brasil); o seletor **Sombra** alterna entre o gradiente CSS
-(aproximação suave) e o canvas (terminador exato).
+como se vê do Brasil); o seletor **Sombra** alterna entre o canvas
+(terminador exato — o padrão, escolhido de olho) e o gradiente CSS
+(aproximação suave).
 
 **Abra o DevTools**: a aplicação narra sua própria composição no console —
 camadas conectadas, tabela das 8 fases, cada transição de fase e cada decisão

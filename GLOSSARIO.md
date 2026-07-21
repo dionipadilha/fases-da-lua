@@ -35,7 +35,7 @@ documentação; só ficam em inglês as palavras-chave da linguagem
 |-------|-----------|-----------|
 | **Hemisfério** | `hemisferio` (`"sul"`/`"norte"`) | Ponto de vista do observador; espelha o lado iluminado e os glifos. Padrão `"sul"`. Configuração do renderizador — o domínio não o conhece. |
 | **Glifo** | `GLIFOS_DAS_FASES` | O emoji da fase, escolhido pela apresentação conforme o hemisfério (no Sul: 🌒↔🌘, 🌓↔🌗, 🌔↔🌖). |
-| **Sombra** | `.sombra` / `#sombra-canvas` | A camada que pinta a fase sobre o disco — em gradiente CSS ou em canvas (terminador exato), conforme o renderizador ativo. |
+| **Sombra** | `.sombra` / `#sombra-canvas` | A camada que pinta a fase sobre o disco — em canvas (terminador exato, padrão) ou em gradiente CSS, conforme o renderizador ativo. |
 | **Núcleo geométrico** | `geometriaDaFase()` / `rotuloDaFase()` | Funções puras que decidem *o que* desenhar (`tipo`, `largura`, `ladoIluminado`; glifo + texto). Uma fonte de verdade, N tradutores: paridade por construção. |
 | **Renderizador alternável** | `RenderizadorAlternavel` | Strategy sobre a porta do renderizador: delega ao ativo, `usar(nome)` troca. Primo do `AnunciadorComposto` (todos) — aqui, um por vez. |
 | **Limbo** | `bordaIluminada` / `bordaEscura` | A borda do disco lunar; a elipse de luz ancora no limbo iluminado (crescentes) e a de sombra no escuro (gibosas). |

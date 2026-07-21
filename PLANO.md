@@ -23,7 +23,9 @@ aula, o backlog é o currículo. (Isto deve virar a lição 11 ao final.)
 1. **Coexistência permanente** — os dois renderizadores ficam; um toggle na
    página alterna entre eles.
 2. **Padrão inicial: CSS/Gradiente** (status quo, risco zero); canvas como
-   opt-in convida à exploração.
+   opt-in convida à exploração. *Revisto após o checklist visual da Fase 4:*
+   o canvas venceu de olho — "fica muito mais real" — e virou o padrão; o
+   gradiente permanece a um clique.
 3. **O canvas substitui apenas a camada de sombra.** Disco, brilho e crateras
    continuam CSS. O `<canvas>` convive com o `div.sombra` (o inativo fica
    oculto), com `aria-hidden` — o significado já viaja pelos anunciadores.

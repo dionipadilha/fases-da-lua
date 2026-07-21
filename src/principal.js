@@ -46,9 +46,11 @@ const renderizadorCanvas = new RenderizadorCanvasDaLua(
 );
 
 // Strategy: um renderizador ativo por vez, trocável na página.
+// Padrão canvas — decisão tomada de olho no A/B da Fase 4: o
+// terminador exato venceu. O gradiente permanece a um clique.
 const renderizador = new RenderizadorAlternavel(
   { gradiente: renderizadorGradiente, canvas: renderizadorCanvas },
-  "gradiente",
+  "canvas",
 );
 
 const elementoDoControle = document.getElementById("fase");
