@@ -32,22 +32,23 @@ Um conceito por arquivo, uma pasta por camada, testes espelhando `src/`:
 ```
 public/                           apresentação estática (index.html, style.css)
 src/
-  main.js                         composition root — única parte que conhece tudo
+  main.js                         composition root — só instancia e conecta
   domain/                         núcleo puro: moon-state, moon-calculator, phase-service
-  ports/                          contratos: moon-renderer-port, slider-input-port
+  ports/                          contratos (com JSDoc): moon-renderer-port,
+                                  cycle-input-port, phase-announcer-port
   application/                    update-moon-use-case (zero imports — tudo injetado)
-  adapters/                       dom-moon-renderer, dom-slider-adapter,
-                                  keyboard-shortcuts-adapter
+  adapters/                       um por responsabilidade: renderer, slider, aria,
+                                  teclado, animação, botão da animação, hemisfério
 server.js                         servidor de desenvolvimento (fora da arquitetura)
-tests/                            domain/ ports/ application/ adapters/ (espelho de src/)
+tests/                            espelho de src/ + helpers/ (fakes compartilhados)
 ```
 
 | Camada | Pasta | Responsabilidade |
 |--------|-------|------------------|
 | Domínio | `src/domain/` | `MoonState` (value object), `MoonCalculator` (posição do ciclo → estado), `PhaseService` (estado → nome puro da fase; o emoji é decisão da apresentação) |
-| Portas | `src/ports/` | `MoonRendererPort`, `SliderInputPort` — os contratos que a aplicação enxerga |
+| Portas | `src/ports/` | `MoonRendererPort` e `PhaseAnnouncerPort` (saída — o que o caso de uso consome), `CycleInputPort` (entrada — o que os drivers dirigem); nomeadas pelo papel, não pelo widget |
 | Aplicação | `src/application/` | `UpdateMoonUseCase` — orquestra cálculo, nome e renderização; **zero imports**, tudo por injeção |
-| Adapters | `src/adapters/` | `DOMMoonRenderer` (fração iluminada → gradiente CSS; hemisfério Sul/Norte e emoji da fase — espelhado no Sul: 🌒↔🌘 — como apresentação), `DOMSliderAdapter` (slider 0–100 → ciclo 0–1, `aria-valuetext`), `KeyboardShortcutsAdapter` (atalhos `[` `]` `R`) e `AnimationAdapter` (▶ anima o ciclo via `requestAnimationFrame` injetado) — os dois últimos dirigem a **porta**, não o adapter concreto |
+| Adapters | `src/adapters/` | `DOMMoonRenderer` (fração iluminada → gradiente CSS; hemisfério Sul/Norte e emoji da fase — espelhado no Sul: 🌒↔🌘 — como apresentação), `DOMSliderAdapter` (slider 0–100 → ciclo 0–1), `AriaAnnouncerAdapter` (`aria-valuetext`), `KeyboardShortcutsAdapter` e `AnimationAdapter` (dirigem a **porta** `CycleInputPort`, não o adapter concreto), `AnimationControlsAdapter` e `HemisphereSelectorAdapter` (UI dos controles secundários) |
 | Composição | `src/main.js` | Instancia e conecta tudo; nenhuma outra camada usa `new` entre camadas |
 
 ### Fluxo de dados
