@@ -4,13 +4,27 @@ import assert from "node:assert/strict";
 // Duble mínimo do DOM: o suficiente para a raiz de composição rodar.
 // Este teste existe porque um erro de conexão (método com nome errado
 // num adaptador) só explodiria no navegador — aqui ele explode em Node.
+const contextoFalso = {
+  clearRect() {},
+  beginPath() {},
+  closePath() {},
+  arc() {},
+  ellipse() {},
+  fill() {},
+  scale() {},
+};
+
 const elementoFalso = () => ({
   style: {},
   textContent: "",
   value: "50",
+  width: 280,
+  height: 280,
+  hidden: false,
   addEventListener() {},
   setAttribute() {},
   remove() {},
+  getContext: () => contextoFalso,
 });
 
 test("raiz de composição conecta todas as camadas sem erro", async () => {

@@ -43,6 +43,35 @@ export class EntradaDoCicloFalsa extends PortaEntradaDoCiclo {
   }
 }
 
+// Contexto 2D dublê: grava a sequência de chamadas para os testes de
+// fumaça da tradução canvas.
+export const contextoFalso = () => {
+  const chamadas = [];
+  const registra =
+    (nome) =>
+    (...args) => {
+      chamadas.push([nome, ...args]);
+    };
+
+  return {
+    chamadas,
+    fillStyle: "",
+    clearRect: registra("clearRect"),
+    beginPath: registra("beginPath"),
+    closePath: registra("closePath"),
+    arc: registra("arc"),
+    ellipse: registra("ellipse"),
+    fill: registra("fill"),
+    scale: registra("scale"),
+  };
+};
+
+export const canvasFalso = (contexto, lado = 280) => ({
+  width: lado,
+  height: lado,
+  getContext: () => contexto,
+});
+
 // Agendador falso: entrega os quadros sob demanda, com timestamps
 // controlados.
 export class AgendadorFalso {
