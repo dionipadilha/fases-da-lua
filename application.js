@@ -12,9 +12,11 @@ export class UpdateMoonUseCase {
   }
 
   execute(value) {
+    // O calculator é o único ponto que interpreta o valor bruto do
+    // controle; daqui para baixo circula apenas o estado do domínio.
     const moon = this.calculator.calculate(value);
 
-    const phase = this.phaseService.getName(value);
+    const phase = this.phaseService.getName(moon);
 
     this.renderer.render(moon, phase);
   }

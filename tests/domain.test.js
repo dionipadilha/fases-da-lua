@@ -40,6 +40,7 @@ test("MoonCalculator: fração cresce monotonicamente de 0 a 0.5", () => {
 });
 
 test("PhaseService: limites das 8 fases + ciclo fechando em lua nova", () => {
+  const calc = new MoonCalculator();
   const phases = new PhaseService();
 
   const expected = [
@@ -57,6 +58,39 @@ test("PhaseService: limites das 8 fases + ciclo fechando em lua nova", () => {
   ];
 
   for (const [value, name] of expected) {
-    assert.equal(phases.getName(value), name, `value=${value}`);
+    assert.equal(phases.getName(calc.calculate(value)), name, `value=${value}`);
+  }
+});
+
+test("PhaseService: os 101 valores do slider batem com a tabela original", () => {
+  const calc = new MoonCalculator();
+  const phases = new PhaseService();
+
+  // Tabela histórica indexada pelo valor bruto do controle, mantida
+  // aqui apenas como oráculo de regressão da refatoração.
+  const original = (value) => {
+    const table = [
+      [0.05, "🌑 Lua Nova"],
+      [0.22, "🌒 Lua Crescente"],
+      [0.35, "🌓 Quarto Crescente"],
+      [0.48, "🌔 Gibosa Crescente"],
+      [0.52, "🌕 Lua Cheia"],
+      [0.65, "🌖 Gibosa Minguante"],
+      [0.8, "🌗 Quarto Minguante"],
+      [0.95, "🌘 Lua Minguante"],
+    ];
+    for (const [limit, name] of table) {
+      if (value < limit) return name;
+    }
+    return "🌑 Lua Nova";
+  };
+
+  for (let step = 0; step <= 100; step++) {
+    const value = step / 100;
+    assert.equal(
+      phases.getName(calc.calculate(value)),
+      original(value),
+      `value=${value}`,
+    );
   }
 });
