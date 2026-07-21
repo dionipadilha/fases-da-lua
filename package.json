@@ -4,7 +4,7 @@
   "description": "Fases da Lua — arquitetura hexagonal (Ports & Adapters) em JavaScript puro",
   "type": "module",
   "scripts": {
-    "test": "node --test \"tests/**/*.test.js\"",
-    "start": "node server.js"
+    "test": "node --test \"testes/**/*.teste.js\"",
+    "start": "node servidor.js"
   }
 }

@@ -1,0 +1,61 @@
+/*********************************************************************
+ * DUBLES COMPARTILHADOS
+ * -------------------------------------------------------------------
+ * Implementações mínimas das portas e do DOM para os testes rodarem
+ * em Node puro — a prova viva da arquitetura hexagonal.
+ *********************************************************************/
+
+import { PortaRenderizadorDaLua } from "../../src/portas/porta-renderizador-da-lua.js";
+import { PortaEntradaDoCiclo } from "../../src/portas/porta-entrada-do-ciclo.js";
+import { PortaAnunciadorDeFase } from "../../src/portas/porta-anunciador-de-fase.js";
+
+export const elementoFalso = () => ({
+  style: {},
+  textContent: "",
+  addEventListener() {},
+});
+
+export class RenderizadorFalso extends PortaRenderizadorDaLua {
+  renderizar(lua, nomeDaFase) {
+    this.lua = lua;
+    this.phase = nomeDaFase;
+  }
+}
+
+export class AnunciadorFalso extends PortaAnunciadorDeFase {
+  anunciar(nomeDaFase) {
+    this.anunciado = nomeDaFase;
+  }
+}
+
+export class EntradaDoCicloFalsa extends PortaEntradaDoCiclo {
+  constructor(inicial = 0) {
+    super();
+    this.atual = inicial;
+  }
+
+  posicao() {
+    return this.atual;
+  }
+
+  mover(posicao) {
+    this.atual = posicao;
+  }
+}
+
+// Agendador falso: entrega os quadros sob demanda, com timestamps
+// controlados.
+export class AgendadorFalso {
+  constructor() {
+    this.fila = [];
+  }
+
+  agendar = (cb) => {
+    this.fila.push(cb);
+  };
+
+  disparar(tempo) {
+    const cb = this.fila.shift();
+    if (cb) cb(tempo);
+  }
+}

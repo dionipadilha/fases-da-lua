@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Fases da Lua</title>
+
+    <link rel="stylesheet" href="/publico/estilo.css" />
+  </head>
+
+  <body>
+    <div class="container">
+      <div class="lua">
+        <div class="crateras"></div>
+        <div class="sombra"></div>
+      </div>
+
+      <input
+        id="fase"
+        type="range"
+        min="0"
+        max="100"
+        value="50"
+        list="fases"
+        aria-label="Fase da lua"
+      />
+
+      <!-- Marcas nas fases: mesmos pontos de PONTOS_DAS_FASES em src/principal.js. -->
+      <datalist id="fases">
+        <option value="0" label="🌑"></option>
+        <option value="13"></option>
+        <option value="28"></option>
+        <option value="41"></option>
+        <option value="50" label="🌕"></option>
+        <option value="58"></option>
+        <option value="72"></option>
+        <option value="87"></option>
+        <option value="100" label="🌑"></option>
+      </datalist>
+
+      <div class="escala" aria-hidden="true">
+        <span>🌑</span><span>🌕</span><span>🌑</span>
+      </div>
+
+      <!-- Conteúdo inicial estático: se o JS não carregar, a página
+           ainda mostra a lua cheia coerente com o slider em 50. -->
+      <div class="info" id="nome" aria-live="polite">
+        🌕 Lua Cheia · dia 14 de 29
+      </div>
+
+      <button class="animar" id="animar" type="button" aria-pressed="false">
+        ▶ Animar ciclo
+      </button>
+
+      <fieldset class="hemisferio">
+        <legend>Hemisfério</legend>
+        <label><input type="radio" name="hemisferio" value="sul" checked /> Sul</label>
+        <label><input type="radio" name="hemisferio" value="norte" /> Norte</label>
+      </fieldset>
+
+      <details class="ajuda">
+        <summary>Como usar</summary>
+        <p>
+          Arraste o controle para percorrer o ciclo lunar de ~29,5 dias.
+          Pelo teclado: setas ajustam aos poucos, <kbd>[</kbd> e
+          <kbd>]</kbd> saltam entre as fases e <kbd>R</kbd> volta à lua
+          cheia. ▶ Animar percorre o ciclo sozinho — arrastar o controle
+          pausa. O hemisfério espelha o lado iluminado — no Sul, a
+          crescente ilumina à esquerda.
+        </p>
+      </details>
+
+      <!-- Removido pelo principal.js ao iniciar; se os módulos falharem
+           (ex.: file://), aparece após 2s com o diagnóstico. -->
+      <p class="aviso" id="aviso">
+        ⚠️ O simulador não iniciou — sirva a pasta por HTTP
+        (<code>npm start</code>) e abra http://localhost:8000
+      </p>
+
+      <noscript>
+        <p class="aviso aviso-visivel">
+          ⚠️ Este simulador precisa de JavaScript para funcionar.
+        </p>
+      </noscript>
+    </div>
+
+    <!--
+      ES modules não carregam via file:// — sirva a pasta por HTTP:
+        npm start   (ou: python -m http.server 8000)
+      e abra http://localhost:8000
+    -->
+    <script type="module" src="/src/principal.js"></script>
+  </body>
+</html>
