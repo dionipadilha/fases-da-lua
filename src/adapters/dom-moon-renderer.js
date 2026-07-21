@@ -60,7 +60,9 @@ export class DOMMoonRenderer extends MoonRendererPort {
 
   // Tradução da fração iluminada (domínio) para gradiente CSS (apresentação).
   shadowFor(moon) {
-    const f = moon.illuminatedFraction;
+    // Arredondar estabiliza a escolha de ramo contra ruído de float
+    // (ex.: fração 0.5000000000000001 num quarto exato).
+    const f = Math.round(moon.illuminatedFraction * 1e6) / 1e6;
 
     if (f <= 0.02) return "rgba(0, 0, 0, 0.92)";
     if (f >= 0.98) return "transparent";
@@ -75,7 +77,7 @@ export class DOMMoonRenderer extends MoonRendererPort {
       // Crescente: elipse de luz ancorada no limbo iluminado.
       return `
         radial-gradient(
-            ellipse ${f * 100}% 250%
+            ellipse ${(f * 100).toFixed(2)}% 250%
             at ${litEdge}% 50%,
             transparent 98.5%,
             rgba(0,0,0,.92) 100%
@@ -86,7 +88,7 @@ export class DOMMoonRenderer extends MoonRendererPort {
     // Gibosa: elipse de sombra ancorada no limbo escuro.
     return `
       radial-gradient(
-          ellipse ${(1 - f) * 100}% 250%
+          ellipse ${((1 - f) * 100).toFixed(2)}% 250%
           at ${darkEdge}% 50%,
           rgba(0,0,0,.92) 98.5%,
           transparent 100%

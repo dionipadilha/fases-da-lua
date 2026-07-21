@@ -24,7 +24,7 @@ test("sul (padrão): quarto crescente ilumina à esquerda", () => {
   const renderer = new DOMMoonRenderer(fakeEl(), fakeEl());
   const g = renderer.shadowFor(calc.calculate(0.25));
 
-  assert.match(g, /ellipse 50% 250%/);
+  assert.match(g, /ellipse 50\.00% 250%/);
   assert.match(g, /at 0% 50%/);
   assert.match(g, /transparent 98\.5%/);
 });
@@ -33,7 +33,7 @@ test("sul (padrão): quarto minguante ilumina à direita", () => {
   const renderer = new DOMMoonRenderer(fakeEl(), fakeEl());
   const g = renderer.shadowFor(calc.calculate(0.75));
 
-  assert.match(g, /ellipse 50% 250%/);
+  assert.match(g, /ellipse 50\.00% 250%/);
   assert.match(g, /at 100% 50%/);
 });
 
@@ -41,7 +41,7 @@ test("sul (padrão): gibosa tem sombra fina ancorada no limbo escuro", () => {
   const renderer = new DOMMoonRenderer(fakeEl(), fakeEl());
   const g = renderer.shadowFor(calc.calculate(0.375));
 
-  assert.match(g, /ellipse 25% 250%/);
+  assert.match(g, /ellipse 25\.00% 250%/);
   assert.match(g, /at 100% 50%/);
   assert.match(g, /rgba\(0,0,0,\.92\) 98\.5%/);
 });
