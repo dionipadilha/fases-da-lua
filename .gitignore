@@ -1,0 +1,5 @@
+# Artefatos regeneráveis do grafo de conhecimento
+graphify-out/
+
+# Dependências (o projeto não tem, mas por segurança)
+node_modules/

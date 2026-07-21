@@ -1,0 +1,144 @@
+/*********************************************************************
+ * FASES DA LUA — FOLHA DE ESTILOS
+ * -------------------------------------------------------------------
+ * Organização:
+ *   1. Design tokens (variáveis)
+ *   2. Reset e base
+ *   3. Layout da página
+ *   4. Componente: lua
+ *   5. Controles
+ *   6. Informações
+ *********************************************************************/
+
+/*********************************************************************
+ * 1. DESIGN TOKENS
+ * -------------------------------------------------------------------
+ * Valores compartilhados da identidade visual.
+ *********************************************************************/
+
+:root {
+  /* céu noturno */
+  --ceu-centro: #182a55;
+  --ceu-meio: #08111f;
+  --ceu-borda: #05070d;
+
+  /* superfície da lua */
+  --lua-diametro: 280px;
+  --lua-clara: #fffde5;
+  --lua-media: #f6efc2;
+  --lua-escura: #d7d0aa;
+  --lua-limbo: #a7a083;
+
+  /* brilho ao redor do disco */
+  --brilho-forte: rgba(255, 255, 220, 0.35);
+  --brilho-suave: rgba(255, 255, 200, 0.12);
+
+  /* texto e controles */
+  --texto: white;
+  --controle-largura: 340px;
+}
+
+/*********************************************************************
+ * 2. RESET E BASE
+ *********************************************************************/
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/*********************************************************************
+ * 3. LAYOUT DA PÁGINA
+ *********************************************************************/
+
+body {
+  background: radial-gradient(
+    circle at center,
+    var(--ceu-centro) 0%,
+    var(--ceu-meio) 70%,
+    var(--ceu-borda) 100%
+  );
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: Arial, sans-serif;
+  color: var(--texto);
+}
+
+.container {
+  text-align: center;
+}
+
+/*********************************************************************
+ * 4. COMPONENTE: LUA
+ * -------------------------------------------------------------------
+ * .lua      disco iluminado com brilho
+ * .crateras textura simples sobreposta
+ * .sombra   camada de fase, pintada pelo DOMMoonRenderer (adapters.js)
+ *********************************************************************/
+
+.lua {
+  position: relative;
+  overflow: hidden;
+  width: var(--lua-diametro);
+  height: var(--lua-diametro);
+  margin: auto;
+  border-radius: 50%;
+
+  background: radial-gradient(
+    circle at 35% 30%,
+    var(--lua-clara) 0%,
+    var(--lua-media) 35%,
+    var(--lua-escura) 75%,
+    var(--lua-limbo) 100%
+  );
+
+  box-shadow:
+    0 0 30px var(--brilho-forte),
+    0 0 80px var(--brilho-suave);
+}
+
+.crateras {
+  position: absolute;
+  inset: 0;
+  opacity: 0.18;
+  background:
+    radial-gradient(circle at 30% 25%, #6660 0 8px, #999 9px, #0000 13px),
+    radial-gradient(circle at 70% 40%, #6660 0 10px, #999 11px, #0000 16px),
+    radial-gradient(circle at 45% 70%, #6660 0 12px, #999 13px, #0000 18px),
+    radial-gradient(circle at 75% 75%, #6660 0 7px, #999 8px, #0000 11px),
+    radial-gradient(circle at 20% 60%, #6660 0 9px, #999 10px, #0000 15px);
+}
+
+.sombra {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+/*********************************************************************
+ * 5. CONTROLES
+ *********************************************************************/
+
+input[type="range"] {
+  width: var(--controle-largura);
+  margin-top: 40px;
+}
+
+input[type="range"]:focus-visible {
+  outline: 2px solid var(--lua-clara);
+  outline-offset: 6px;
+}
+
+/*********************************************************************
+ * 6. INFORMAÇÕES
+ *********************************************************************/
+
+.info {
+  margin-top: 20px;
+  font-size: 20px;
+  letter-spacing: 0.5px;
+}

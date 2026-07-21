@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Fases da Lua</title>
+
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+    <div class="container">
+      <div class="lua">
+        <div class="crateras"></div>
+        <div class="sombra"></div>
+      </div>
+
+      <input
+        id="fase"
+        type="range"
+        min="0"
+        max="100"
+        value="50"
+        aria-label="Fase da lua"
+      />
+
+      <div class="info" id="nome" aria-live="polite"></div>
+    </div>
+
+    <!--
+      ES modules não carregam via file:// — sirva a pasta por HTTP:
+        python -m http.server 8000   (ou: npm start)
+      e abra http://localhost:8000
+    -->
+    <script type="module" src="main.js"></script>
+  </body>
+</html>

@@ -1,0 +1,10 @@
+{
+  "name": "fases-da-lua",
+  "version": "1.0.0",
+  "description": "Fases da Lua — arquitetura hexagonal (Ports & Adapters) em JavaScript puro",
+  "type": "module",
+  "scripts": {
+    "test": "node --test \"tests/*.test.js\"",
+    "start": "python -m http.server 8000"
+  }
+}
