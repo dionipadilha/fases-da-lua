@@ -5,7 +5,8 @@ on:
   pull_request:
 
 jobs:
-  test:
+  # Comportamento: os 49 testes em Node puro.
+  testes:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -13,3 +14,22 @@ jobs:
         with:
           node-version: 22
       - run: npm test
+
+  # Estrutura: regenera o grafo da aplicação e audita as fronteiras
+  # (fitness function — o script sai com erro se a arquitetura derivar).
+  arquitetura:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install graphifyy==0.9.22
+      - run: python ferramentas/gerar-grafo-da-aplicacao.py
+      # O mapa e as métricas viram anexos da execução — inclusive (e
+      # principalmente) quando a auditoria falha.
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: grafo-da-aplicacao
+          path: graphify-out/aplicacao/
