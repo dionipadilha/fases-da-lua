@@ -5,10 +5,12 @@
  *********************************************************************/
 
 export class UpdateMoonUseCase {
-  constructor(calculator, phaseService, renderer) {
+  // sliderInput é opcional: nem toda interface tem um controle a descrever.
+  constructor(calculator, phaseService, renderer, sliderInput = null) {
     this.calculator = calculator;
     this.phaseService = phaseService;
     this.renderer = renderer;
+    this.sliderInput = sliderInput;
   }
 
   execute(value) {
@@ -19,5 +21,9 @@ export class UpdateMoonUseCase {
     const phase = this.phaseService.getName(moon);
 
     this.renderer.render(moon, phase);
+
+    if (this.sliderInput) {
+      this.sliderInput.describe(phase);
+    }
   }
 }

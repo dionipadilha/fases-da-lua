@@ -19,7 +19,12 @@ const renderer = new DOMMoonRenderer(
 
 const slider = new DOMSliderAdapter(document.getElementById("fase"));
 
-const updateMoon = new UpdateMoonUseCase(calculator, phaseService, renderer);
+const updateMoon = new UpdateMoonUseCase(
+  calculator,
+  phaseService,
+  renderer,
+  slider,
+);
 
 /*********************************************************************
  * STARTUP

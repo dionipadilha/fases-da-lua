@@ -69,4 +69,9 @@ export class DOMSliderAdapter extends SliderInputPort {
   value() {
     return this.slider.value / 100;
   }
+
+  // Leitores de tela anunciam o nome da fase em vez do número bruto.
+  describe(text) {
+    this.slider.setAttribute("aria-valuetext", text);
+  }
 }

@@ -18,4 +18,8 @@ export class SliderInputPort {
   value() {
     throw new Error("Método value() não implementado.");
   }
+
+  describe(text) {
+    throw new Error("Método describe() não implementado.");
+  }
 }

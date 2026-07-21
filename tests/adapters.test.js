@@ -58,11 +58,26 @@ test("render() aplica sombra e nome da fase nos elementos", () => {
   assert.equal(label.textContent, "🌕 Lua Cheia");
 });
 
-test("SliderInputPort exige implementação de bind() e value()", () => {
+test("SliderInputPort exige implementação de bind(), value() e describe()", () => {
   const port = new SliderInputPort();
 
   assert.throws(() => port.bind(), /bind\(\) não implementado/);
   assert.throws(() => port.value(), /value\(\) não implementado/);
+  assert.throws(() => port.describe(), /describe\(\) não implementado/);
+});
+
+test("DOMSliderAdapter.describe() expõe o texto em aria-valuetext", () => {
+  const attrs = {};
+  const el = {
+    setAttribute(name, value) {
+      attrs[name] = value;
+    },
+  };
+  const adapter = new DOMSliderAdapter(el);
+
+  adapter.describe("🌕 Lua Cheia");
+
+  assert.equal(attrs["aria-valuetext"], "🌕 Lua Cheia");
 });
 
 test("DOMSliderAdapter normaliza 0-100 para 0-1 e propaga eventos", () => {
