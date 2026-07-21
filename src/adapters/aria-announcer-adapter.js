@@ -15,7 +15,7 @@ export class AriaAnnouncerAdapter extends PhaseAnnouncerPort {
     this.element = element;
   }
 
-  describe(text) {
-    this.element.setAttribute("aria-valuetext", text);
+  announce(phaseName) {
+    this.element.setAttribute("aria-valuetext", phaseName);
   }
 }

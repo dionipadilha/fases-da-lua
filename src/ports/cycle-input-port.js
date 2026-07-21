@@ -7,18 +7,18 @@
  *********************************************************************/
 
 export class CycleInputPort {
-  /** @param {(value: number) => void} callback recebe a posição 0-1 a cada interação */
+  /** @param {(position: number) => void} callback recebe a posição 0-1 a cada interação */
   bind(callback) {
     throw new Error("Método bind() não implementado.");
   }
 
   /** @returns {number} posição atual no ciclo, 0-1 */
-  value() {
-    throw new Error("Método value() não implementado.");
+  position() {
+    throw new Error("Método position() não implementado.");
   }
 
-  /** @param {number} fraction nova posição 0-1; dispara o mesmo fluxo do input manual */
-  set(fraction) {
+  /** @param {number} position nova posição 0-1; dispara o mesmo fluxo do input manual */
+  set(position) {
     throw new Error("Método set() não implementado.");
   }
 }

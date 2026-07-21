@@ -8,9 +8,9 @@
 export class MoonRendererPort {
   /**
    * @param {import("../domain/moon-state.js").MoonState} moon estado da lua no ponto do ciclo
-   * @param {string} phase nome puro da fase (ex.: "Lua Cheia")
+   * @param {string} phaseName nome puro da fase (ex.: "Lua Cheia")
    */
-  render(moon, phase) {
+  render(moon, phaseName) {
     throw new Error("Método render() não implementado.");
   }
 }

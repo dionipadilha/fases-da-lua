@@ -14,17 +14,17 @@ export class UpdateMoonUseCase {
     this.announcer = announcer;
   }
 
-  execute(value) {
-    // O calculator é o único ponto que interpreta o valor bruto do
+  execute(position) {
+    // O calculator é o único ponto que interpreta a posição bruta do
     // controle; daqui para baixo circula apenas o estado do domínio.
-    const moon = this.calculator.calculate(value);
+    const moon = this.calculator.calculate(position);
 
-    const phase = this.phaseService.getName(moon);
+    const phaseName = this.phaseService.getName(moon);
 
-    this.renderer.render(moon, phase);
+    this.renderer.render(moon, phaseName);
 
     if (this.announcer) {
-      this.announcer.describe(phase);
+      this.announcer.announce(phaseName);
     }
   }
 }

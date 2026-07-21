@@ -13,7 +13,7 @@ test("DOMSliderAdapter normaliza 0-100 para 0-1 e propaga eventos", () => {
   };
   const adapter = new DOMSliderAdapter(el);
 
-  assert.equal(adapter.value(), 0.37);
+  assert.equal(adapter.position(), 0.37);
 
   const received = [];
   adapter.bind((v) => received.push(v));

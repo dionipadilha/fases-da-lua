@@ -24,7 +24,7 @@ export class AnimationAdapter {
     }
 
     this.playing = true;
-    this.position = this.cycleInput.value();
+    this.position = this.cycleInput.position();
     this.lastSet = null;
     this.lastTime = null;
 
@@ -59,7 +59,7 @@ export class AnimationAdapter {
   step(delta) {
     // Se o controle foi movido por fora (arrasto, atalhos), adota a
     // nova posição e continua o ciclo a partir dela.
-    const external = this.cycleInput.value();
+    const external = this.cycleInput.position();
     if (this.lastSet !== null && external !== this.lastSet) {
       this.position = external;
     }
@@ -70,7 +70,7 @@ export class AnimationAdapter {
     const next = Math.round(this.position * 100) / 100;
     if (next !== this.lastSet) {
       this.cycleInput.set(this.position);
-      this.lastSet = this.cycleInput.value();
+      this.lastSet = this.cycleInput.position();
     }
   }
 }

@@ -47,5 +47,5 @@ test("UpdateMoonUseCase anuncia a fase pela PhaseAnnouncerPort", () => {
   useCase.execute(0.5);
 
   // Leitores de tela recebem o nome limpo, sem glifo a verbalizar.
-  assert.equal(announcer.description, "Lua Cheia");
+  assert.equal(announcer.announced, "Lua Cheia");
 });

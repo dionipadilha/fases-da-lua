@@ -16,15 +16,15 @@ export const fakeEl = () => ({
 });
 
 export class FakeRenderer extends MoonRendererPort {
-  render(moon, phase) {
+  render(moon, phaseName) {
     this.moon = moon;
-    this.phase = phase;
+    this.phase = phaseName;
   }
 }
 
 export class FakeAnnouncer extends PhaseAnnouncerPort {
-  describe(text) {
-    this.description = text;
+  announce(phaseName) {
+    this.announced = phaseName;
   }
 }
 
@@ -34,12 +34,12 @@ export class FakeCycleInput extends CycleInputPort {
     this.current = initial;
   }
 
-  value() {
+  position() {
     return this.current;
   }
 
-  set(fraction) {
-    this.current = fraction;
+  set(position) {
+    this.current = position;
   }
 }
 

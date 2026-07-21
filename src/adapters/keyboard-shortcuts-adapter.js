@@ -35,7 +35,7 @@ export class KeyboardShortcutsAdapter {
 
   jump(direction) {
     // Tolerância evita repetir o ponto atual por ruído de float.
-    const current = this.cycleInput.value();
+    const current = this.cycleInput.position();
 
     const target =
       direction > 0

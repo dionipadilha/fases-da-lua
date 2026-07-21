@@ -7,8 +7,8 @@
  *********************************************************************/
 
 export class PhaseAnnouncerPort {
-  /** @param {string} text nome puro da fase (ex.: "Lua Cheia") */
-  describe(text) {
-    throw new Error("Método describe() não implementado.");
+  /** @param {string} phaseName nome puro da fase (ex.: "Lua Cheia") */
+  announce(phaseName) {
+    throw new Error("Método announce() não implementado.");
   }
 }

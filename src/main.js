@@ -17,7 +17,7 @@ import { AnimationControlsAdapter } from "./adapters/animation-controls-adapter.
 import { HemisphereSelectorAdapter } from "./adapters/hemisphere-selector-adapter.js";
 
 // Pontos representativos das 8 fases (espelhados no datalist #fases).
-const FASE_PONTOS = [0, 0.13, 0.28, 0.41, 0.5, 0.58, 0.72, 0.87, 1];
+const PHASE_SNAP_POINTS = [0, 0.13, 0.28, 0.41, 0.5, 0.58, 0.72, 0.87, 1];
 
 const calculator = new MoonCalculator();
 
@@ -45,11 +45,11 @@ const updateMoon = new UpdateMoonUseCase(
  * STARTUP
  *********************************************************************/
 
-slider.bind((value) => {
-  updateMoon.execute(value);
+slider.bind((position) => {
+  updateMoon.execute(position);
 });
 
-const atalhos = new KeyboardShortcutsAdapter(slider, FASE_PONTOS, document);
+const atalhos = new KeyboardShortcutsAdapter(slider, PHASE_SNAP_POINTS, document);
 atalhos.bind();
 
 // Hemisfério é configuração do renderer (apresentação), não do domínio.
@@ -57,7 +57,7 @@ const hemisphereSelector = new HemisphereSelectorAdapter(
   document.querySelectorAll('input[name="hemisferio"]'),
   (hemisphere) => {
     renderer.setHemisphere(hemisphere);
-    updateMoon.execute(slider.value());
+    updateMoon.execute(slider.position());
   },
 );
 hemisphereSelector.bind();
@@ -76,7 +76,7 @@ const animationControls = new AnimationControlsAdapter(
 );
 animationControls.bind();
 
-updateMoon.execute(slider.value());
+updateMoon.execute(slider.position());
 
 // O simulador iniciou: o aviso de falha não é mais necessário.
 document.getElementById("aviso")?.remove();

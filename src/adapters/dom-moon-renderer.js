@@ -49,13 +49,13 @@ export class DOMMoonRenderer extends MoonRendererPort {
     this.hemisphere = hemisphere;
   }
 
-  render(moon, phase) {
+  render(moon, phaseName) {
     this.shadow.style.background = this.shadowFor(moon);
 
     const glyphs = PHASE_GLYPHS[this.hemisphere] ?? PHASE_GLYPHS.sul;
-    const glyph = glyphs[phase];
+    const glyph = glyphs[phaseName];
 
-    this.label.textContent = `${glyph ? `${glyph} ` : ""}${phase} · dia ${moon.cycleDay} de ${Math.floor(SYNODIC_DAYS)}`;
+    this.label.textContent = `${glyph ? `${glyph} ` : ""}${phaseName} · dia ${moon.cycleDay} de ${Math.floor(SYNODIC_DAYS)}`;
   }
 
   // Tradução da fração iluminada (domínio) para gradiente CSS (apresentação).
