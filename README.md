@@ -18,7 +18,7 @@ de lá.
 
 ```bash
 npm start          # servidor estático em node:http — abra http://localhost:8000
-npm test           # 36 testes com node:test — sem navegador, sem bibliotecas
+npm test           # 39 testes com node:test — sem navegador, sem bibliotecas
 ```
 
 ES modules não carregam via `file://`; por isso o servidor. Na página: arraste o
@@ -59,8 +59,9 @@ src/
                                   porta-entrada-do-ciclo, porta-anunciador-de-fase
   aplicacao/                      atualizar-lua (zero imports — tudo injetado)
   adaptadores/                    um por responsabilidade: renderizador, controle
-                                  deslizante, aria, teclado, animação, controles
-                                  da animação, hemisfério
+                                  deslizante, anunciadores (aria, console,
+                                  composto), teclado, animação, controles da
+                                  animação, hemisfério
 servidor.js                       servidor de desenvolvimento (fora da arquitetura)
 testes/                           espelho de src/ + auxiliares/ (dublês compartilhados)
 ```
@@ -70,7 +71,7 @@ testes/                           espelho de src/ + auxiliares/ (dublês compart
 | Domínio | `src/dominio/` | `EstadoDaLua` (value object), `CalculadoraDaLua` (posição do ciclo → estado), `ServicoDeFases` (estado → nome puro da fase; o emoji é decisão da apresentação) |
 | Portas | `src/portas/` | `PortaRenderizadorDaLua` e `PortaAnunciadorDeFase` (saída — o que o caso de uso consome), `PortaEntradaDoCiclo` (entrada — o que os dirigentes dirigem); nomeadas pelo papel, não pelo widget |
 | Aplicação | `src/aplicacao/` | `AtualizarLua` — orquestra cálculo, nome, renderização e anúncio; **zero imports**, tudo por injeção |
-| Adaptadores | `src/adaptadores/` | `RenderizadorDaLuaDOM` (fração → gradiente CSS; hemisfério e emoji — espelhado no Sul: 🌒↔🌘 — como apresentação), `ControleDeslizanteDOM`, `AnunciadorAria`, `AtalhosDeTeclado` e `AnimacaoDoCiclo` (dirigem a **porta** `PortaEntradaDoCiclo`, não o adaptador concreto), `ControlesDaAnimacao` e `SeletorDeHemisferio` (UI dos controles secundários) |
+| Adaptadores | `src/adaptadores/` | `RenderizadorDaLuaDOM` (fração → gradiente CSS; hemisfério e emoji — espelhado no Sul: 🌒↔🌘 — como apresentação), `ControleDeslizanteDOM`, `AnunciadorAria`/`AnunciadorConsole`/`AnunciadorComposto`, `AtalhosDeTeclado` e `AnimacaoDoCiclo` (dirigem a **porta** `PortaEntradaDoCiclo`, não o adaptador concreto), `ControlesDaAnimacao` e `SeletorDeHemisferio` (UI dos controles secundários) |
 | Composição | `src/principal.js` | Instancia e conecta tudo; nenhuma outra camada usa `new` entre camadas |
 
 ### Fluxo de dados
@@ -83,10 +84,10 @@ testes/                           espelho de src/ + auxiliares/ (dublês compart
 
 ### A arquitetura faz previsões — e elas são testáveis
 
-O valor do hexagonal não é estético; é **falsificável**. Este projeto fez duas
-previsões e as cumpriu: o hemisfério e a animação — features de naturezas bem
-diferentes — entraram cada uma como *um adaptador novo + conexão*, com diff zero em
-domínio, portas e aplicação. E a suíte inteira roda **sem navegador e sem
+O valor do hexagonal não é estético; é **falsificável**. Este projeto fez três
+previsões e as cumpriu: hemisfério, animação e narrativa de console — features
+de naturezas bem diferentes — entraram cada uma como *um adaptador novo +
+conexão*, com diff zero em domínio, portas e aplicação. E a suíte inteira roda **sem navegador e sem
 jsdom**: o caso de uso é testado com dublês de três linhas, a geometria CSS com
 elementos falsos, o tempo com um agendador falso. Quando a arquitetura é real,
 os testes ficam baratos; quando é decorativa, o mock vira arqueologia.
