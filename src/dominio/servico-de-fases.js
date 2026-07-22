@@ -18,6 +18,9 @@ export class ServicoDeFases {
     // Limites em fração iluminada, derivados das fronteiras históricas
     // do ciclo (posições 0-1) pela mesma função da calculadora — as
     // fases trocam nos mesmos pontos do controle desde a 1ª versão.
+    // Nota: 0.22↔0.8 não se espelham (o espelho físico de 0.22 seria
+    // 0.78) — resíduo do ajuste manual original, preservado de
+    // propósito pelo oráculo; cada banda de quarto contém seu quarto.
     this.fasesCrescentes = [
       { limite: fracaoIluminadaEm(0.05), nome: "Lua Nova" },
       { limite: fracaoIluminadaEm(0.22), nome: "Lua Crescente" },

@@ -1,6 +1,7 @@
 # PLANO — Correções da auditoria externa + fitness function das afirmações
 
-**Status:** aprovado em 22/07/2026 — execução nesta branch, fase a fase.
+**Status:** executado em 22/07/2026 — 10 commits, suíte e auditor verdes ao
+fim de cada fase; ver lição 16 do APRENDIZADOS.
 **Origem:** auditoria externa de 22/07/2026 (9 dimensões, verificação
 adversarial, achados reproduzidos empiricamente antes de aceitos).
 

@@ -35,8 +35,11 @@ aula, o backlog é o currículo. (Isto deve virar a lição 11 ao final.)
 
 ## Critérios de sucesso
 
-- Suíte verde em **todo** commit; domínio, portas, aplicação e os 9
+- Suíte verde em **todo** commit; domínio, portas, aplicação e os
   adaptadores existentes intocados (a previsão hexagonal, pela quarta vez).
+  *Errata pós-execução: eram 9 os adaptadores existentes, mas 8 ficaram
+  intocados — o `RenderizadorDaLuaDOM` foi refatorado na Fase 1, como a
+  própria fase descreve. A afirmação original superestimava o cumprimento.*
 - Paridade visual verificada nos 9 pontos de fase × 2 hemisférios × 2
   renderizadores.
 - Zero dependências novas (canvas 2D é plataforma).
