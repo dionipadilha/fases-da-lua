@@ -6,6 +6,7 @@
   "scripts": {
     "test": "node --test \"testes/**/*.teste.js\"",
     "start": "node servidor.js",
-    "grafo": "python ferramentas/gerar-grafo-da-aplicacao.py"
+    "grafo": "python ferramentas/gerar-grafo-da-aplicacao.py",
+    "afirmacoes": "node ferramentas/auditar-afirmacoes.js"
   }
 }

@@ -15,6 +15,21 @@ jobs:
           node-version: 22
       - run: npm test
 
+  # Discurso: as afirmações do projeto sobre si mesmo, auditadas
+  # (idioma dos identificadores, contagem de testes, hashes citados,
+  # contagens da composição). fetch-depth 0 — os hashes antigos não
+  # existem num checkout raso.
+  afirmacoes:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm run afirmacoes
+
   # Estrutura: regenera o grafo da aplicação e audita as fronteiras
   # (fitness function — o script sai com erro se a arquitetura derivar).
   arquitetura:

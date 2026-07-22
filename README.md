@@ -25,6 +25,8 @@ npm start          # servidor estático em node:http — abra http://localhost:8
 npm test           # 49 testes com node:test — sem navegador, sem bibliotecas
 npm run grafo      # regenera o mapa da aplicação e audita as fronteiras
                    # da arquitetura (requer Python + graphifyy)
+npm run afirmacoes # audita as afirmações do projeto sobre si mesmo:
+                   # idioma, contagem de testes, hashes, composição
 ```
 
 ES modules não carregam via `file://`; por isso o servidor. Na página: arraste o

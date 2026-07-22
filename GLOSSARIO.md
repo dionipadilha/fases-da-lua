@@ -71,3 +71,9 @@ documentação; só ficam em inglês as palavras-chave da linguagem
   narram **transições** (fase mudou, animação pausada, hemisfério trocado),
   não fluxo contínuo. O `AnunciadorConsole` entra pela mesma
   `PortaAnunciadorDeFase` do aria, combinado pelo `AnunciadorComposto`.
+- **Afirmações auditadas**: o que o projeto afirma sobre si — idioma dos
+  identificadores, contagem de testes, hashes citados, "N portas, M
+  adaptadores" — é verificado por `ferramentas/auditar-afirmacoes.js`
+  (`npm run afirmacoes`), no CI a cada push. Afirmação autorreferente sem
+  guarda é defeito latente: nenhum auditor interno a lê, porque ela mora no
+  quadro que ele habita.
