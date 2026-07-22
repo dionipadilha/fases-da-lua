@@ -18,7 +18,7 @@ export const elementoFalso = () => ({
 export class RenderizadorFalso extends PortaRenderizadorDaLua {
   renderizar(lua, nomeDaFase) {
     this.lua = lua;
-    this.phase = nomeDaFase;
+    this.nomeDaFase = nomeDaFase;
   }
 }
 

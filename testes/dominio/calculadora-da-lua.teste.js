@@ -41,10 +41,10 @@ test("CalculadoraDaLua: dia do ciclo acompanha o mês sinódico", () => {
 test("CalculadoraDaLua: fração cresce monotonicamente de 0 a 0.5", () => {
   const calculadora = new CalculadoraDaLua();
 
-  let prev = -1;
+  let anterior = -1;
   for (let v = 0; v <= 0.5001; v += 0.05) {
     const f = calculadora.calcular(v).fracaoIluminada;
-    assert.ok(f >= prev, `não monotônica em v=${v}`);
-    prev = f;
+    assert.ok(f >= anterior, `não monotônica em v=${v}`);
+    anterior = f;
   }
 });

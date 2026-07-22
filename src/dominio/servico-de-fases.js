@@ -16,21 +16,21 @@ const EPSILON = 1e-9;
 export class ServicoDeFases {
   constructor() {
     // Limites em fração iluminada, derivados das fronteiras históricas
-    // do ciclo (posições 0-1) pela mesma função do calculator — as
+    // do ciclo (posições 0-1) pela mesma função da calculadora — as
     // fases trocam nos mesmos pontos do controle desde a 1ª versão.
     this.fasesCrescentes = [
-      { limit: fracaoIluminadaEm(0.05), name: "Lua Nova" },
-      { limit: fracaoIluminadaEm(0.22), name: "Lua Crescente" },
-      { limit: fracaoIluminadaEm(0.35), name: "Quarto Crescente" },
-      { limit: fracaoIluminadaEm(0.48), name: "Gibosa Crescente" },
+      { limite: fracaoIluminadaEm(0.05), nome: "Lua Nova" },
+      { limite: fracaoIluminadaEm(0.22), nome: "Lua Crescente" },
+      { limite: fracaoIluminadaEm(0.35), nome: "Quarto Crescente" },
+      { limite: fracaoIluminadaEm(0.48), nome: "Gibosa Crescente" },
     ];
 
     // No lado minguante a fração decresce, então a comparação inverte.
     this.fasesMinguantes = [
-      { limit: fracaoIluminadaEm(0.52), name: "Lua Cheia" },
-      { limit: fracaoIluminadaEm(0.65), name: "Gibosa Minguante" },
-      { limit: fracaoIluminadaEm(0.8), name: "Quarto Minguante" },
-      { limit: fracaoIluminadaEm(0.95), name: "Lua Minguante" },
+      { limite: fracaoIluminadaEm(0.52), nome: "Lua Cheia" },
+      { limite: fracaoIluminadaEm(0.65), nome: "Gibosa Minguante" },
+      { limite: fracaoIluminadaEm(0.8), nome: "Quarto Minguante" },
+      { limite: fracaoIluminadaEm(0.95), nome: "Lua Minguante" },
     ];
   }
 
@@ -38,18 +38,18 @@ export class ServicoDeFases {
     const f = lua.fracaoIluminada;
 
     if (lua.crescente) {
-      for (const phase of this.fasesCrescentes) {
-        if (f < phase.limit - EPSILON) {
-          return phase.name;
+      for (const fase of this.fasesCrescentes) {
+        if (f < fase.limite - EPSILON) {
+          return fase.nome;
         }
       }
 
       return "Lua Cheia";
     }
 
-    for (const phase of this.fasesMinguantes) {
-      if (f > phase.limit + EPSILON) {
-        return phase.name;
+    for (const fase of this.fasesMinguantes) {
+      if (f > fase.limite + EPSILON) {
+        return fase.nome;
       }
     }
 

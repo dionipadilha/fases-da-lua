@@ -74,8 +74,8 @@ export class AnimacaoDoCiclo {
     this.posicao = (this.posicao + delta / this.duracaoDoCicloMs) % 1;
 
     // Só repinta quando a posição visível (centésimos) muda.
-    const next = Math.round(this.posicao * 100) / 100;
-    if (next !== this.ultimaAplicada) {
+    const proxima = Math.round(this.posicao * 100) / 100;
+    if (proxima !== this.ultimaAplicada) {
       this.entradaDoCiclo.mover(this.posicao);
       this.ultimaAplicada = this.entradaDoCiclo.posicao();
     }
