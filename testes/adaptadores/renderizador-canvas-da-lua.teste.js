@@ -61,6 +61,45 @@ test("gibosa desenha o terminador com o semieixo do núcleo", () => {
   assert.equal(chamadasDe(contexto, "fill").length, 1);
 });
 
+test("crescente sul: limbo escuro à direita, bojo da sombra à esquerda", () => {
+  const { contexto, renderizador } = montar();
+  const lua = calculadora.calcular(0.125);
+
+  renderizador.renderizar(lua, "Lua Crescente");
+
+  const g = geometriaDaFase(lua, "sul");
+  assert.equal(g.tipo, "crescente");
+
+  // Arco pelo limbo escuro (direita): de π/2 a −π/2, anti-horário.
+  const [arco] = chamadasDe(contexto, "arc");
+  assert.deepEqual(arco.slice(4), [Math.PI / 2, -Math.PI / 2, true]);
+
+  // Meia-elipse do terminador: semieixo do núcleo e bojo virando para
+  // o lado ILUMINADO (esquerda ⇒ anticlockwise) — nas crescentes a
+  // sombra cobre mais de meio disco. O flag errado desenharia a fase
+  // oposta; até aqui nenhum teste o observava.
+  const [elipse] = chamadasDe(contexto, "ellipse");
+  assert.ok(Math.abs(elipse[3] - 140 * (1 - 2 * g.largura)) < 1e-9);
+  assert.equal(elipse[8], true, "bojo deve virar para o lado iluminado");
+});
+
+test("crescente norte espelha: limbo escuro à esquerda, bojo à direita", () => {
+  const contexto = contextoFalso();
+  const renderizador = new RenderizadorCanvasDaLua(
+    canvasFalso(contexto),
+    elementoFalso(),
+    "norte",
+  );
+
+  renderizador.renderizar(calculadora.calcular(0.125), "Lua Crescente");
+
+  const [arco] = chamadasDe(contexto, "arc");
+  assert.deepEqual(arco.slice(4), [Math.PI / 2, (3 * Math.PI) / 2, false]);
+
+  const [elipse] = chamadasDe(contexto, "ellipse");
+  assert.equal(elipse[8], false, "no norte o bojo espelha para a direita");
+});
+
 test("renderizar() escreve o rótulo com glifo do hemisfério", () => {
   const { rotulo, renderizador } = montar();
 

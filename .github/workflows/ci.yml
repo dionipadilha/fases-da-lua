@@ -5,7 +5,7 @@ on:
   pull_request:
 
 jobs:
-  # Comportamento: os 52 testes em Node puro.
+  # Comportamento: os 54 testes em Node puro.
   testes:
     runs-on: ubuntu-latest
     steps:
