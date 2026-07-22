@@ -20,6 +20,10 @@ export class RenderizadorFalso extends PortaRenderizadorDaLua {
     this.lua = lua;
     this.nomeDaFase = nomeDaFase;
   }
+
+  definirHemisferio(hemisferio) {
+    this.hemisferio = hemisferio;
+  }
 }
 
 export class AnunciadorFalso extends PortaAnunciadorDeFase {

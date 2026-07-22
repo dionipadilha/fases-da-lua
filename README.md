@@ -22,7 +22,7 @@ de lá.
 
 ```bash
 npm start          # servidor estático em node:http — abra http://localhost:8000
-npm test           # 50 testes com node:test — sem navegador, sem bibliotecas
+npm test           # 51 testes com node:test — sem navegador, sem bibliotecas
 npm run grafo      # regenera o mapa da aplicação e audita as fronteiras
                    # da arquitetura (requer Python + graphifyy)
 npm run afirmacoes # audita as afirmações do projeto sobre si mesmo:
