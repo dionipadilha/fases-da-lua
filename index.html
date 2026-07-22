@@ -42,8 +42,11 @@
       </div>
 
       <!-- Conteúdo inicial estático: se o JS não carregar, a página
-           ainda mostra a lua cheia coerente com o slider em 50. -->
-      <div class="info" id="nome" aria-live="polite">
+           ainda mostra a lua cheia coerente com o slider em 50.
+           aria-hidden: o canal anunciado é o aria-valuetext do
+           controle (nome puro) — este rótulo verbalizaria o emoji e
+           duplicaria cada anúncio. -->
+      <div class="info" id="nome" aria-hidden="true">
         🌕 Lua Cheia · dia 14 de 29
       </div>
 
