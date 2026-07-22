@@ -43,7 +43,11 @@ export class EntradaDoCicloFalsa extends PortaEntradaDoCiclo {
   }
 
   mover(posicao) {
-    this.atual = posicao;
+    // Espelha a quantização do adaptador real: o <input type="range">
+    // só guarda inteiros 0-100, então ControleDeslizanteDOM arredonda.
+    // Um dublê mais liso que o real esconderia exatamente a interação
+    // que os dirigentes precisam sobreviver.
+    this.atual = Math.round(posicao * 100) / 100;
   }
 }
 
