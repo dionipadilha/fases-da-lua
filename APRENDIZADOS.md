@@ -207,6 +207,30 @@ da versão sem estrutura é um empréstimo com juros — simplicidade enganosa.
 - **Como reconhecer:** "vamos começar simples e estruturar depois" — pergunte
   se o que está sendo adiado é elaboração (adie) ou fronteira (não adie).
 
+## 16. O ponto cego autorreferente — e a auditoria externa como força
+
+Afirmações do projeto sobre si mesmo são defeitos latentes de uma classe
+que o auditor interno não alcança: ele mora no quadro que as produziu.
+"Português em tudo, até nos identificadores" e "9 adaptadores intocados"
+eram falsas — e sobreviveram a três passadas de conformidade, ao diálogo
+adversarial e à fitness function do grafo, porque nenhuma dessas guardas
+*lia o discurso*. Quem as expôs foi uma auditoria externa, ignorando a
+narrativa e rodando grep. É a lição 4 em outra camada: dado na camada
+errada, discurso sem guarda — invisíveis até a força certa chegar. A
+resposta estrutural (lição 9) transformou a classe inteira em código: o
+auditor de afirmações (`npm run afirmacoes`), que nasceu vermelho de
+propósito — a máquina reprovou o discurso antes de o código consertá-lo
+— e roda no CI a cada push.
+
+- **Evidência:** o auditor nascendo vermelho em `2008a23`; o verde em
+  `7fa5a52`; a errata do PLANO e esta lição no mesmo commit que as
+  registra.
+- **Como reconhecer:** seu projeto afirma algo verificável sobre si — um
+  número, uma convenção, uma promessa — e nenhuma máquina verifica. O
+  corolário desconfortável: quanto mais preciso o discurso, mais caro
+  cada erro dele; a precisão cobra guarda. E o convite: peça a auditoria
+  que você não consegue fazer — a externa.
+
 ---
 
 ## Sobre o processo — a lição que quase escapa

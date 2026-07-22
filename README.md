@@ -22,9 +22,11 @@ de lá.
 
 ```bash
 npm start          # servidor estático em node:http — abra http://localhost:8000
-npm test           # 49 testes com node:test — sem navegador, sem bibliotecas
+npm test           # 54 testes com node:test — sem navegador, sem bibliotecas
 npm run grafo      # regenera o mapa da aplicação e audita as fronteiras
                    # da arquitetura (requer Python + graphifyy)
+npm run afirmacoes # audita as afirmações do projeto sobre si mesmo:
+                   # idioma, contagem de testes, hashes, composição
 ```
 
 ES modules não carregam via `file://`; por isso o servidor. Na página: arraste o
@@ -48,7 +50,7 @@ os módulos falharem, o diagnóstico aparece na página *e* no console.
 | Uma sombra bonita | **Geometria aplicada.** Crescente e gibosa exigem estratégias de gradiente opostas (elipse de luz no limbo iluminado × elipse de sombra no limbo escuro), trocando na metade do ciclo. O bug original — extremos ~69% iluminados — vive como teste de regressão. |
 | Um toggle Sul/Norte | **Correção que depende do observador.** A crescente ilumina lados opostos conforme o hemisfério — requisito invisível até perguntar *quem olha*. A feature ainda expôs um defeito latente de camadas: os emojis (apresentação) moravam no domínio e contradiziam a lua espelhada. |
 | Um botão ▶ | **Dois atores, um estado.** Relógio e usuário dirigem a mesma posição: arrastar pausa, saltos de teclado realocam a animação. O `requestAnimationFrame` é injetado — o tempo roda em Node com um agendador falso. |
-| Um rótulo de texto | **Interface dupla.** A página tem duas UIs: a visual e a anunciada (`aria-live`, `aria-valuetext` com o nome puro, sem glifo verbalizado; `prefers-reduced-motion` oculta a animação). Mantê-las coerentes é o mesmo problema de manter dois clientes de uma API. |
+| Um rótulo de texto | **Interface dupla.** A página tem duas UIs: a visual e a anunciada (`aria-valuetext` com o nome puro, sem glifo verbalizado — canal único: o rótulo visível é `aria-hidden`, porque um segundo canal falado verbalizaria o emoji e duplicaria cada anúncio; `prefers-reduced-motion` oculta a animação). Mantê-las coerentes é o mesmo problema de manter dois clientes de uma API. |
 | Um seletor Gradiente/Canvas | **Declarativo × imperativo sobre um núcleo comum.** A mesma geometria — decidida uma única vez em `geometriaDaFase()` — vira string de `radial-gradient` num renderizador e caminhos de `ctx.ellipse()` no outro. Paridade por construção: os tradutores não têm *como* divergir na decisão. E o flip mostra aproximação × exatidão: o canvas desenha o terminador real (`b = r·(1 − 2·largura)`). |
 | Uma página estática | **Modos de falha.** Módulos falham em silêncio via `file://`: a página nasce com conteúdo estático coerente e um aviso, revelado por CSS após 2 s, transforma falha muda em diagnóstico acionável (`npm start`). |
 

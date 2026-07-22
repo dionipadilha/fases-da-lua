@@ -18,7 +18,7 @@ test("AtualizarLua orquestra cálculo, nome e renderização", () => {
   casoDeUso.executar(0.5);
 
   assert.equal(renderizador.lua.fracaoIluminada, 1);
-  assert.equal(renderizador.phase, "Lua Cheia");
+  assert.equal(renderizador.nomeDaFase, "Lua Cheia");
 });
 
 test("AtualizarLua nos extremos entrega lua nova escura", () => {
@@ -32,7 +32,7 @@ test("AtualizarLua nos extremos entrega lua nova escura", () => {
   casoDeUso.executar(0);
 
   assert.equal(renderizador.lua.fracaoIluminada, 0);
-  assert.equal(renderizador.phase, "Lua Nova");
+  assert.equal(renderizador.nomeDaFase, "Lua Nova");
 });
 
 test("AtualizarLua anuncia a fase pela PortaAnunciadorDeFase", () => {

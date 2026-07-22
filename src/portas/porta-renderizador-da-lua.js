@@ -13,4 +13,14 @@ export class PortaRenderizadorDaLua {
   renderizar(lua, nomeDaFase) {
     throw new Error("Método renderizar() não implementado.");
   }
+
+  /**
+   * Configuração de apresentação: o ponto de vista do observador,
+   * exigido de todo renderizador desde a feature de hemisfério — mas
+   * até aqui fora do contrato, invisível à rede de segurança.
+   * @param {"sul"|"norte"} hemisferio
+   */
+  definirHemisferio(hemisferio) {
+    throw new Error("Método definirHemisferio() não implementado.");
+  }
 }

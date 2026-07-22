@@ -60,6 +60,21 @@ test("AnimacaoDoCiclo adota movimentos externos e continua dali", () => {
   assert.ok(Math.abs(ciclo.atual - 0.6) < 1e-9, `atual=${ciclo.atual}`);
 });
 
+test("AnimacaoDoCiclo adota salto externo já no primeiro quadro", () => {
+  const ciclo = new EntradaDoCicloFalsa(0);
+  const agendador = new AgendadorFalso();
+  const animacao = new AnimacaoDoCiclo(ciclo, agendador.agendar, 1000);
+
+  animacao.iniciar();
+  // O salto acontece entre o play e o primeiro avanço de tempo —
+  // a janela que ultimaAplicada = null deixava cega.
+  ciclo.atual = 0.5;
+  agendador.disparar(0);
+  agendador.disparar(100);
+
+  assert.ok(Math.abs(ciclo.atual - 0.6) < 1e-9, `atual=${ciclo.atual}`);
+});
+
 test("AnimacaoDoCiclo.alternar() alterna animando", () => {
   const animacao = new AnimacaoDoCiclo(
     new EntradaDoCicloFalsa(0),

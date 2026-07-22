@@ -7,17 +7,17 @@
 
 export class AtualizarLua {
   // anunciador é opcional: nem toda interface tem onde anunciar a fase.
-  constructor(calculator, servicoDeFases, renderizador, anunciador = null) {
-    this.calculator = calculator;
+  constructor(calculadora, servicoDeFases, renderizador, anunciador = null) {
+    this.calculadora = calculadora;
     this.servicoDeFases = servicoDeFases;
     this.renderizador = renderizador;
     this.anunciador = anunciador;
   }
 
   executar(posicao) {
-    // O calculator é o único ponto que interpreta a posição bruta do
+    // A calculadora é o único ponto que interpreta a posição bruta do
     // controle; daqui para baixo circula apenas o estado do domínio.
-    const lua = this.calculator.calcular(posicao);
+    const lua = this.calculadora.calcular(posicao);
 
     const nomeDaFase = this.servicoDeFases.nomear(lua);
 

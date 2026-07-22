@@ -6,9 +6,9 @@ import { ServicoDeFases } from "../../src/dominio/servico-de-fases.js";
 
 test("ServicoDeFases: limites das 8 fases + ciclo fechando em lua nova", () => {
   const calculadora = new CalculadoraDaLua();
-  const phases = new ServicoDeFases();
+  const servicoDeFases = new ServicoDeFases();
 
-  const expected = [
+  const esperados = [
     [0.0, "Lua Nova"],
     [0.049, "Lua Nova"],
     [0.1, "Lua Crescente"],
@@ -22,19 +22,23 @@ test("ServicoDeFases: limites das 8 fases + ciclo fechando em lua nova", () => {
     [1.0, "Lua Nova"],
   ];
 
-  for (const [value, name] of expected) {
-    assert.equal(phases.nomear(calculadora.calcular(value)), name, `value=${value}`);
+  for (const [posicao, nome] of esperados) {
+    assert.equal(
+      servicoDeFases.nomear(calculadora.calcular(posicao)),
+      nome,
+      `posicao=${posicao}`,
+    );
   }
 });
 
 test("ServicoDeFases: os 101 valores do controle batem com a tabela original", () => {
   const calculadora = new CalculadoraDaLua();
-  const phases = new ServicoDeFases();
+  const servicoDeFases = new ServicoDeFases();
 
   // Tabela histórica indexada pelo valor bruto do controle, mantida
   // aqui apenas como oráculo de regressão da refatoração.
-  const original = (value) => {
-    const table = [
+  const original = (posicao) => {
+    const tabela = [
       [0.05, "Lua Nova"],
       [0.22, "Lua Crescente"],
       [0.35, "Quarto Crescente"],
@@ -44,18 +48,18 @@ test("ServicoDeFases: os 101 valores do controle batem com a tabela original", (
       [0.8, "Quarto Minguante"],
       [0.95, "Lua Minguante"],
     ];
-    for (const [limit, name] of table) {
-      if (value < limit) return name;
+    for (const [limite, nome] of tabela) {
+      if (posicao < limite) return nome;
     }
     return "Lua Nova";
   };
 
   for (let avancar = 0; avancar <= 100; avancar++) {
-    const value = avancar / 100;
+    const posicao = avancar / 100;
     assert.equal(
-      phases.nomear(calculadora.calcular(value)),
-      original(value),
-      `value=${value}`,
+      servicoDeFases.nomear(calculadora.calcular(posicao)),
+      original(posicao),
+      `posicao=${posicao}`,
     );
   }
 });

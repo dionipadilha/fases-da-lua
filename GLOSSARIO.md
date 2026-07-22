@@ -40,6 +40,7 @@ documentação; só ficam em inglês as palavras-chave da linguagem
 | **Renderizador alternável** | `RenderizadorAlternavel` | Strategy sobre a porta do renderizador: delega ao ativo, `usar(nome)` troca. Primo do `AnunciadorComposto` (todos) — aqui, um por vez. |
 | **Limbo** | `bordaIluminada` / `bordaEscura` | A borda do disco lunar; a elipse de luz ancora no limbo iluminado (crescentes) e a de sombra no escuro (gibosas). |
 | **Pontos das fases** | `CONFIGURACAO.fases.pontos` | Posições representativas das 8 fases (0, 0.13, …, 1) — os saltos de `[`/`]` e as marcas do `datalist#fases`, que é **gerado** deles no boot (fim do espelho manual). |
+| **Canal anunciado** | `aria-valuetext` | O único canal falado a leitores de tela: o nome puro da fase, sem glifo. O rótulo visível `#nome` é `aria-hidden` — um segundo canal falado verbalizaria o emoji e duplicaria cada anúncio. |
 | **Escala** | `.escala` | A linha 🌑 🌕 🌑 sob o controle: a forma do ciclo em relance. |
 | **Aviso** | `.aviso` | Mensagem de diagnóstico revelada só quando os módulos falham (ex.: `file://`). |
 
@@ -71,3 +72,9 @@ documentação; só ficam em inglês as palavras-chave da linguagem
   narram **transições** (fase mudou, animação pausada, hemisfério trocado),
   não fluxo contínuo. O `AnunciadorConsole` entra pela mesma
   `PortaAnunciadorDeFase` do aria, combinado pelo `AnunciadorComposto`.
+- **Afirmações auditadas**: o que o projeto afirma sobre si — idioma dos
+  identificadores, contagem de testes, hashes citados, "N portas, M
+  adaptadores" — é verificado por `ferramentas/auditar-afirmacoes.js`
+  (`npm run afirmacoes`), no CI a cada push. Afirmação autorreferente sem
+  guarda é defeito latente: nenhum auditor interno a lê, porque ela mora no
+  quadro que ele habita.

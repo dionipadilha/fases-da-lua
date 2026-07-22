@@ -33,8 +33,13 @@ export const CONFIGURACAO = {
     // renderizadores via núcleo geométrico (paridade por construção).
     cor: "rgba(0, 0, 0, 0.92)",
     // Abaixo/acima destas frações, o disco é tratado como totalmente
-    // escuro/cheio (estética, não física).
-    limiarEscura: 0.02,
-    limiarCheia: 0.98,
+    // escuro/cheio (estética, não física) — logo AQUÉM das fronteiras
+    // de nome (fracaoIluminadaEm(0.05) ≈ 0.024472 e
+    // fracaoIluminadaEm(0.48) ≈ 0.996057), para o disco nunca ser
+    // desenhado cheio sob "Gibosa" nem escuro fora de "Lua Nova".
+    // A paridade nome↔sombra é garantida por teste de varredura, não
+    // por import — este painel continua folha.
+    limiarEscura: 0.0244,
+    limiarCheia: 0.9961,
   },
 };

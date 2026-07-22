@@ -8,3 +8,12 @@ test("PortaRenderizadorDaLua exige implementação de renderizar()", () => {
 
   assert.throws(() => porta.renderizar(), /renderizar\(\) não implementado/);
 });
+
+test("PortaRenderizadorDaLua exige implementação de definirHemisferio()", () => {
+  const porta = new PortaRenderizadorDaLua();
+
+  assert.throws(
+    () => porta.definirHemisferio("sul"),
+    /definirHemisferio\(\) não implementado/,
+  );
+});

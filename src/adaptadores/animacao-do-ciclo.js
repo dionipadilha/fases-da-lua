@@ -26,7 +26,10 @@ export class AnimacaoDoCiclo {
     this.animando = true;
     console.info(`▶ Animação iniciada — ciclo de ${this.duracaoDoCicloMs / 1000} s`);
     this.posicao = this.entradaDoCiclo.posicao();
-    this.ultimaAplicada = null;
+    // Referência para detectar movimento externo. Nascer null deixava
+    // o primeiro quadro cego a saltos entre o play e o 1º avanço — e
+    // forçava uma repintura redundante na largada.
+    this.ultimaAplicada = this.posicao;
     this.ultimoTempo = null;
 
     const quadro = (tempo) => {
@@ -74,8 +77,8 @@ export class AnimacaoDoCiclo {
     this.posicao = (this.posicao + delta / this.duracaoDoCicloMs) % 1;
 
     // Só repinta quando a posição visível (centésimos) muda.
-    const next = Math.round(this.posicao * 100) / 100;
-    if (next !== this.ultimaAplicada) {
+    const proxima = Math.round(this.posicao * 100) / 100;
+    if (proxima !== this.ultimaAplicada) {
       this.entradaDoCiclo.mover(this.posicao);
       this.ultimaAplicada = this.entradaDoCiclo.posicao();
     }
